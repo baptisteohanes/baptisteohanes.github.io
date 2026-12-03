@@ -1,0 +1,195 @@
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The cast</p>
+      <h2>Eleven roles, one workbench, each sees only their part</h2>
+      <p class="lede">Each role is one Entra user with one app role, and every signature needs a fresh sign-in. Synthetic data, simulated bank systems.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="role">{{i:document_text}}<div><b>TradeOps officer</b><span>registers presentations and records refusal notices</span></div></div>
+      <div class="role">{{i:person}}<div><b>Examiner · Mariam</b><span>reviews fields and signs G1</span></div></div>
+      <div class="role">{{i:person_feedback}}<div><b>Examination team lead</b><span>second checker for edited findings</span></div></div>
+      <div class="role">{{i:organization}}<div><b>Head of trade operations</b><span>re-arms a stopped agent</span></div></div>
+      <div class="role">{{i:people_team}}<div><b>Sharia board</b><span>signs G2 and records the HSA ruling</span></div></div>
+      <div class="role">{{i:shield_checkmark}}<div><b>Compliance</b><span>signs G3 and maintains the lists</span></div></div>
+      <div class="role">{{i:signature}}<div><b>Second approver</b><span>signs G4 above USD 100,000; can't be an earlier signer</span></div></div>
+      <div class="role">{{i:payment}}<div><b>Payments operations</b><span>works the exception list at the hub</span></div></div>
+      <div class="role">{{i:eye}}<div><b>Auditor</b><span>reads everything, writes nothing</span></div></div>
+      <div class="role">{{i:eye_off}}<div><b>Relationship manager</b><span>sees a neutral status only, never a hold or an alert</span></div></div>
+      <div class="role">{{i:stop}}<div><b>Model owner</b><span>stops agents but can't re-arm them</span></div></div>
+      <div class="role" style="background:var(--navy);border-color:var(--navy)">{{i:play_circle}}<div><b style="color:#fff">Next: Mariam's Monday</b><span style="color:#C9CCF5">one journey, four people, three signatures</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="hp-2">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">On the live workbench · HP-2 · for the Head of Wholesale Banking and the Sharia board</p>
+      <h2>Mariam's Monday, the agentic way</h2>
+      <p class="lede">Four people, three signatures, one payment. A compliant USD 250,000 Murabaha, from field review to a sealed record.</p>
+    </div>
+    <div class="split top">
+      <div class="vid rv">
+        <video controls preload="metadata" playsinline muted poster="/assets/video/HP-2-poster.webp" aria-label="HP-2 journey on the workbench">
+          <source src="/assets/video/HP-2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="rv" style="--i:1">
+        <ol class="beats">
+          <li><time>0:06</time><span>The agents have read the ten documents. Every field sits beside its page image, with one explicit action per field: no bulk confirm.</span></li>
+          <li><time>0:22</time><span>The examination agent finds no discrepancy. Mariam signs G1, with a fresh sign-in: a signature needs a fresh authentication.</span></li>
+          <li><time>0:44</time><span>A Sharia board member reads the memo: promise, purchase, possession, sale, in the right order. The board signs G2.</span></li>
+          <li><time>0:58</time><span>USD 250,000 is above the USD 100,000 limit, so a second approver signs G4, and the screen shows the earlier signers she can't be.</span></li>
+          <li><time>1:20</time><span>No person in this step: the payment hub verifies the G4 token (audience, nonce, evidence hash), releases, and the workflow seals the record.</span></li>
+        </ol>
+        <p class="small mt-s">1:45 of highlights from a 4:27 recording. Muted; agent waits are fast-forwarded with the real time shown on screen.</p>
+      </div>
+    </div>
+    <p class="quote mt rv">Every agent proposal was decided by a person, and every gate was signed by a different, freshly authenticated person.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Measured on the prototype</p>
+      <h2>Minutes of agent work, not days</h2>
+      <p class="lede">The only performance evidence on this site, and it carries its label.</p>
+    </div>
+    <div class="split">
+      <div class="grid stagger">
+        <div class="stat">{{i:timer}}<div class="v">≈7 min</div><p>of agent and system time for HP-2; about 5 to 7 minutes per presentation across scenarios</p><span class="tag measured">Measured</span></div>
+        <div class="stat">{{i:target}}<div class="v">≤ 30 min</div><p>agent preparation at the 95th percentile, leaving most of the four-hour objective for people</p><span class="tag target">Target</span></div>
+      </div>
+      <figure class="fig rv" style="--i:1"><img src="/assets/img/prototype-phase-chart.webp" alt="Bar chart of measured agent and system time per phase: HP-1 322 seconds, HP-2 426 seconds, HP-4 325 seconds, split into extraction and field review, examination, memo and screening wait, and release and seal" loading="lazy" width="1600" height="650"><figcaption>Observed runner phases per scenario, in seconds, excluding human sign-off.</figcaption></figure>
+    </div>
+    <p class="small mt-s">One run per scenario, synthetic documents, GPT-5.1 Global Standard in Sweden Central, 26 November 2026. What this doesn't prove: production throughput, provisioned capacity in UAE North, or examiner queue time. The four-hour target includes approval, so the pilot tracks agent time and queue wait separately.</p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Honest about the proof of concept</p>
+      <h2>What is real today, and what is not yet</h2>
+      <p class="lede">Nothing is mocked in the control path: a static check in the build looks for any mock or stub in the service source, and tests check structured fields, never model prose.</p>
+    </div>
+    <div class="grid g2 stagger">
+      <div class="card"><h3>Real, in the control path</h3><ul class="ticks mt-s">
+        <li>Malware scan and Document Intelligence</li>
+        <li>Six GPT-5.1 agents, never scripted</li>
+        <li>Durable clocks and four human gates</li>
+        <li>Signed tokens, verified where money moves</li>
+        <li>Kill switch at the gateway</li>
+        <li>Hash-chained, replayable evidence</li>
+      </ul></div>
+      <div class="card"><h3>Not yet, and labelled on screen</h3><ul class="ticks todo mt-s">
+        <li>Synthetic data, simulated bank systems</li>
+        <li>A paraphrased rulebook</li>
+        <li>Inference in Sweden Central, not the UAE</li>
+        <li>One region, no disaster recovery</li>
+        <li>A software key, not an HSM</li>
+        <li>Foundry project identities, not Entra Agent ID</li>
+      </ul></div>
+    </div>
+    <p class="punch mt rv">Fifteen documented deviations from the high-level design. The prototype proves the control shape, not production readiness.</p>
+  </div>
+</section>
+
+<section class="sec" id="journeys">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Demo journeys</p>
+      <h2>Recorded on the live workbench, grouped by who asks</h2>
+      <p class="lede">Each journey answers one sponsor's question. Real Entra sign-ins and step-up at every gate; synthetic data only; agent waits fast-forwarded.</p>
+    </div>
+    <div class="filters" data-target=".journey" role="group" aria-label="Filter by audience">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="exam" aria-pressed="false">Examiners</button>
+      <button type="button" data-f="sharia" aria-pressed="false">Sharia board</button>
+      <button type="button" data-f="comp" aria-pressed="false">Compliance</button>
+      <button type="button" data-f="wb" aria-pressed="false">Wholesale Banking</button>
+      <button type="button" data-f="mr" aria-pressed="false">Model Risk</button>
+      <button type="button" data-f="reg" aria-pressed="false">The regulator</button>
+    </div>
+    <div class="grid g3">
+      <article class="vcard journey" data-aud="exam">
+        <video controls preload="none" playsinline muted poster="/assets/video/WF-4-poster.webp"><source src="/assets/video/WF-4.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">WF-4</span>For the examiners · 1:09 of 2:53</div>
+          <h3>A stamp over the date, a Hijri invoice: the reader says when it isn't sure</h3>
+          <p>A port stamp lands on the on-board date, the invoice is dated in the Hijri calendar and the certificate of origin is in Arabic. Fields under 85% confidence are flagged beside their page, and the examination can't start until a person has decided every one.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="exam">
+        <video controls preload="none" playsinline muted poster="/assets/video/RJ-1-poster.webp"><source src="/assets/video/RJ-1.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">RJ-1</span>For the examiners · 1:18 of 3:26</div>
+          <h3>The agent proposes, the examiner decides: a refusal</h3>
+          <p>Documents presented 29 days after shipment against a credit that allows 21. The finding carries its UCP 600 clause, quote and reasoning; Mariam accepts it and signs G1 as a refusal. No payment instruction is ever created.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="sharia">
+        <video controls preload="none" playsinline muted poster="/assets/video/SH-1-poster.webp"><source src="/assets/video/SH-1.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">SH-1</span>For the Sharia board · 1:14 of 4:43</div>
+          <h3>A sale dated before possession: code flags it, the board decides, the case waits</h3>
+          <p>The sequence check fails in code, the memo marks the deviation for referral, and the board refers it to the Higher Sharia Authority. The case is parked with clocks running, then resumes once the endorsed ruling is recorded with its reference.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="sharia">
+        <video controls preload="none" playsinline muted poster="/assets/video/SH-7-poster.webp"><source src="/assets/video/SH-7.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">SH-7</span>For the Sharia board · 0:57 of 4:27</div>
+          <h3>And if the Higher Sharia Authority says no? Nothing is paid, ever</h3>
+          <p>Same pack, same referral, a "rejected" ruling. The Murabaha leg closes, no release step runs, and the case is sealed as closed without release. No agent and no operator can route around it.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="comp">
+        <video controls preload="none" playsinline muted poster="/assets/video/SC-2-poster.webp"><source src="/assets/video/SC-2.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">SC-2</span>For Compliance · 1:02 of 3:34</div>
+          <h3>One name, many spellings: the engine matches, Compliance decides</h3>
+          <p>The notify party is a Turkish transliteration of a listed name. The agent sends every spelling to the screening engine, the score reaches the threshold, a hold goes in, and Compliance reads the match and signs G3.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="comp">
+        <video controls preload="none" playsinline muted poster="/assets/video/SC-1-poster.webp"><source src="/assets/video/SC-1.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">SC-1</span>For Compliance · 1:13 of 4:33</div>
+          <h3>A sanctions hold: a neutral status for the RM, a signature for Compliance</h3>
+          <p>The relationship manager sees "In review" and nothing more; the test suite crawls every endpoint the RM can call to prove it. Compliance reads the result and the list version, and only Compliance releases.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="wb">
+        <video controls preload="none" playsinline muted poster="/assets/video/WF-1b-poster.webp"><source src="/assets/video/WF-1b.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">WF-1b</span>For Wholesale Banking · 0:44 of 2:12</div>
+          <h3>Day five, on the clock: deadlines come from the calendar, not from a model</h3>
+          <p>A presentation registered six banking days late. On start, the escalations of days 2, 3 and 4 and the day-five breach fire at once, "caught up on start", and the deadline queue shows the case overdue.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="mr">
+        <video controls preload="none" playsinline muted poster="/assets/video/WF-2-poster.webp"><source src="/assets/video/WF-2.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">WF-2</span>For Model Risk · 1:40 of 4:26</div>
+          <h3>Stop any agent at once: the next step parks, the clocks keep running</h3>
+          <p>The model owner stops the examination agent with step-up; the gateway returns 403 from that second. The step parks in the manual queue, the model owner can't re-arm, and the head of trade operations does.</p>
+        </div>
+      </article>
+      <article class="vcard journey" data-aud="reg">
+        <video controls preload="none" playsinline muted poster="/assets/video/Auditor-poster.webp"><source src="/assets/video/Auditor.mp4" type="video/mp4"></video>
+        <div class="body"><div class="meta"><span class="id">Audit</span>For the regulator · 0:59 of 1:35</div>
+          <h3>When the regulator asks "why?": a sealed case, replayed and verified</h3>
+          <p>The browser recomputes the journal's hash chain, then shows who proposed, who decided, when, on which evidence and under which versions. Every write route returns 403. It proves integrity and accountability, not that a judgement was right.</p>
+        </div>
+      </article>
+    </div>
+    <div class="callout soft mt rv">{{i:video_clip}}<p><b>More to come.</b> Four further journeys are scripted but not yet filmed: the Tuesday hold scene, a hostile invoice flagged at intake, the four-eyes rule on an edited finding, and an examiner overruling the agent on a typing slip. Full-length recordings of several journeys are in the <a href="{{assets}}">repository</a>, and every scenario is described in the <a href="{{scenarios}}">scenario catalogue</a>.</p></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">The workbench</p>
+      <h2>Evidence beside every page, a signature at every gate</h2>
+      <p class="lede">The examiner's view: the cases waiting for her signature, the field review beside the page image, and the G1 signature behind a fresh sign-in.</p>
+      <div class="ctas"><a class="btn dark" href="{{demo}}">{{i:code}} Run the demo yourself</a></div>
+    </div>
+    <figure class="fig rv" style="--i:1"><a class="zoom" href="/assets/img/workbench.webp"><img src="/assets/img/workbench.webp" alt="Three workbench screens: the case list filtered to cases waiting for the examiner, the field review with a low-confidence goods description beside the packing list image, and the examination page with the Sign gate G1 form" loading="lazy" width="1768" height="1125"></a><figcaption>The prototype workbench, synthetic data.</figcaption></figure>
+  </div>
+</section>

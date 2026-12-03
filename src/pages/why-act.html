@@ -1,0 +1,148 @@
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Thirty seconds of trade finance</p>
+      <h2>A documentary credit, in five steps</h2>
+      <p class="lede">A letter of credit replaces trust between a buyer and a seller who may never meet. The bank promises to pay against documents, not goods, and the clock starts the day they are presented.</p>
+    </div>
+    <div class="flow" data-anim="2400" style="--n:5">
+      <div class="step" data-say="The buyer asks its bank to issue a letter of credit in favour of the seller."><p class="k">1</p>{{i:person}}<b>Buyer asks</b><span>for a letter of credit</span></div>
+      <div class="step" data-say="The bank promises to pay the seller against documents that comply with the credit."><p class="k">2</p>{{i:building_bank}}<b>Bank promises</b><span>to pay against compliant documents</span></div>
+      <div class="step" data-say="The seller ships the goods and presents the documents: bill of lading, invoice, certificates."><p class="k">3</p>{{i:vehicle_ship}}<b>Seller presents</b><span>bill of lading, invoice, certificates</span></div>
+      <div class="step" data-say="The bank examines the documents, with at most five banking days to decide."><p class="k">4</p>{{i:document_search}}<b>Bank examines</b><span>five banking days at most</span></div>
+      <div class="step" data-say="The bank pays, or refuses once, listing every discrepancy in a single notice."><p class="k">5</p>{{i:payment}}<b>Pay or refuse</b><span>once, listing every discrepancy</span></div>
+    </div>
+    <p class="flow-cap" aria-live="polite"></p>
+    <div class="split mt">
+      <div class="rv">
+        <h3>Murabaha: the order matters</h3>
+        <p>In Islamic trade finance the bank doesn't lend: it buys the goods and sells them on at cost plus a disclosed profit. You can only sell what you own, so the sequence is checked in code, not by a model.</p>
+        <p class="small">Want the background first? <a href="/knowbeforeyougo/">Know before you go</a> covers letters of credit, the ICC rules, Murabaha and UAE regulation.</p>
+      </div>
+      <div class="flow rv" style="--n:4">
+        <div class="step"><p class="k">1</p>{{i:handshake}}<b>Promise</b><span>the customer's promise to buy</span></div>
+        <div class="step"><p class="k">2</p>{{i:receipt}}<b>Purchase</b><span>the bank buys the goods</span></div>
+        <div class="step"><p class="k">3</p>{{i:key}}<b>Possession</b><span>the bank owns them</span></div>
+        <div class="step"><p class="k">4</p>{{i:signature}}<b>Sale</b><span>at cost plus disclosed profit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap split">
+    <figure class="toon rv"><img src="/assets/img/mariam-monday.webp" alt="Cartoon: Mariam at her desk on Monday morning, opening a courier pack of trade documents" loading="lazy"><figcaption>AI-generated illustration.</figcaption></figure>
+    <div class="rv" style="--i:1">
+      <p class="eyebrow">Monday, 9 a.m., Dubai</p>
+      <h2>One courier pack, three different owners</h2>
+      <p>Mariam's team handles 150,000 trade documents a year across four corridors: the UAE, Saudi Arabia, Pakistan and Türkiye. On this file, three questions surface, and the law gives each one to a different person.</p>
+      <div class="grid" style="gap:12px">
+        <div class="card"><h3>"Rice" or "Basmati rice 1121"?</h3><p>ISBP lets documents other than the invoice describe goods in general terms.</p><span class="who">{{i:person}} The examiner decides</span></div>
+        <div class="card"><h3>One name, two spellings</h3><p>The consignee appears two ways. One man or two? That isn't the examiner's call.</p><span class="who">{{i:shield_checkmark}} Compliance decides</span></div>
+        <div class="card"><h3>Sold before it was owned?</h3><p>The Murabaha sale contract is dated a day before the bill of lading made out to the bank's order.</p><span class="who">{{i:people_team}} The Sharia board decides</span></div>
+      </div>
+      <p class="punch mt-s">One file, three people the law says must decide. Hold on to that: it shapes the whole design.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The problem</p>
+      <h2>Examiner time caps growth, not demand</h2>
+      <p class="lede">The bank has the customers. What holds back fee income is how fast people can read. At three to four days, routine work already uses most of the five banking days that UCP 600 allows.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="stat">{{i:document_multiple}}<div class="v" data-to="150000">150,000</div><p>documents a year, about 600 per banking day today</p><span class="tag fact">Scenario figure</span></div>
+      <div class="stat">{{i:hourglass_half}}<div class="v">3–4 days</div><p>per transaction, inside a five-banking-day legal window</p><span class="tag fact">Scenario figure</span></div>
+      <div class="stat">{{i:document_error}}<div class="v" data-to="20" data-suf="%">20%</div><p>of transactions carry a discrepancy</p><span class="tag fact">Scenario figure</span></div>
+      <div class="stat">{{i:wallet}}<div class="v">AED 900m</div><p>fee-income ceiling a year, capped by reading speed</p><span class="tag fact">Scenario figure</span></div>
+    </div>
+    <p class="small mt-s">Sharia board reviews add delay, and Compliance findings already cite inconsistent AML screening.</p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The answer in one screen</p>
+      <h2>Agents lift the examiner ceiling</h2>
+      <p class="lede">Specialist agents on Microsoft Foundry in UAE North; a workflow, not a model, that holds the case and its legal clocks; and named people who keep every regulated decision. Proved in shadow mode first.</p>
+    </div>
+    <div class="cmp stagger">
+      <div class="row"><h3>{{i:timer}} Time per file</h3><div class="pair"><span class="old">72–96 h</span><span class="arrow">{{i:arrow_right}}</span><span class="new">&lt; 4 h</span></div><p class="small">18 to 24 times faster</p></div>
+      <div class="row"><h3>{{i:people_team}} Volume, same team</h3><div class="pair"><span class="old">1×</span><span class="arrow">{{i:arrow_right}}</span><span class="new">2×</span></div><p class="small">about 1,200 documents per banking day</p></div>
+      <div class="row"><h3>{{i:money}} Fee income, AED</h3><div class="pair"><span class="old">900m</span><span class="arrow">{{i:arrow_right}}</span><span class="new">1.3bn</span></div><p class="small">+AED 400m a year, +44%</p></div>
+    </div>
+    <div class="grid g3 mt stagger">
+      <div class="card"><div class="badge">{{i:bot}}</div><h3>Five specialist agents</h3><p>They read, cross-check and draft, each inside its own lane.</p></div>
+      <div class="card"><div class="badge">{{i:clock}}</div><h3>A workflow owns the clocks</h3><p>Deterministic code holds the case state, the gates and the legal deadlines.</p></div>
+      <div class="card"><div class="badge">{{i:signature}}</div><h3>People sign every decision</h3><p>Examiners, the Sharia board, Compliance and the MLRO keep their authority.</p></div>
+    </div>
+    <p class="small mt-s"><span class="tag target">Target</span> Scenario targets to validate in the pilot, not a forecast. At under four hours, day five stops being a daily risk.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Who gains</p>
+      <h2>Each sponsor asks a different question</h2>
+      <p class="lede">A single green "compliant" light would hide too much. Each person in the governance room judges a different number, and gets their own evidence.</p>
+    </div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Who</th><th>Their question</th><th>What the design gives them</th></tr></thead>
+        <tbody>
+          <tr><td>Head of Wholesale Banking</td><td>Twice the volume, same team, same-day service?</td><td>An exception queue instead of every page; under four hours per file <span class="tag target">Target</span></td></tr>
+          <tr><td>Chief Compliance Officer</td><td>Does this fix the AML findings? Are holds fast? Does nothing tip off a customer?</td><td>One matching authority, replayable results with list versions, re-screening on every list change, a tipping-off filter</td></tr>
+          <tr><td>Sharia board</td><td>Do memos carry the evidence we need, and do we still decide?</td><td>Memos with the sequence check and AAOIFI citations; approval stays with the board, always</td></tr>
+          <tr><td>Model Risk</td><td>Can we stop any agent at once, and show it was validated?</td><td>A registry, release thresholds, override rates by language and corridor, a tested kill switch</td></tr>
+          <tr><td>Chief Financial Officer</td><td>What does one correctly examined presentation cost?</td><td>Platform, model capacity and staff time per presentation, not per agent run</td></tr>
+          <tr><td>Document examiners</td><td>Less routine reading, more judgement?</td><td>Evidence assembled beside every page</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Why agents</p>
+      <h2>The work itself is agent-shaped</h2>
+      <p class="lede">Five features make this an agent problem rather than a reporting, automation or staffing problem. The last one matters most: outcomes are actions, not answers, which is why autonomy must be designed, not prompted.</p>
+    </div>
+    <div class="grid g5 stagger">
+      <div class="card"><div class="badge">{{i:scan_text}}</div><h3>Unstructured inputs</h3><p>Bills of lading, invoices and certificates from four corridors, each issuer with its own layout and language.</p></div>
+      <div class="card"><div class="badge">{{i:library}}</div><h3>Written rules</h3><p>UCP 600, ISBP 821, AAOIFI Standards 8 and 14: every call must cite the rule it rests on.</p></div>
+      <div class="card"><div class="badge">{{i:branch}}</div><h3>Parallel checks</h3><p>Examination, Sharia and screening run side by side and must meet before a decision.</p></div>
+      <div class="card"><div class="badge">{{i:clock_alarm}}</div><h3>Hard clocks</h3><p>Five banking days under UCP 600; a sanctions freeze within 24 hours; an EOCN report in five days.</p></div>
+      <div class="card"><div class="badge">{{i:hand_right}}</div><h3>Actions, not answers</h3><p>A hold, a memo, a refusal or a payment, and some are reserved for named people.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Options considered</p>
+      <h2>Why not something simpler?</h2>
+      <p class="lede">The useful question isn't "how autonomous could it be?" but "where does autonomy fit in a process the law has already divided?"</p>
+    </div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Option</th><th>What it gives</th><th>Why we set it aside</th></tr></thead>
+        <tbody>
+          <tr><td>Hire more examiners</td><td>Capacity in line with headcount</td><td>Misses the same-team goal; consistency still varies by examiner</td></tr>
+          <tr><td>Templates, rules and RPA</td><td>Fixed fields and deterministic checks</td><td>Breaks on varied multilingual layouts; can't judge ISBP consistency. Rules stay where they are strong: sanctions matching remains in the screening engine</td></tr>
+          <tr><td>A chat assistant</td><td>Faster reading for one examiner</td><td>One person, one question at a time; no parallel checks, clocks or approvals</td></tr>
+          <tr><td>A specialist UCP product</td><td>A quick route to UCP 600 checks</td><td>Must prove AAOIFI coverage and UAE residency; can still plug in as a tool behind the gateway</td></tr>
+          <tr><td>One capable autonomous agent</td><td>Simplest to demo</td><td>The law already names who decides each call, and the Central Bank treats every agent as a model in its own right</td></tr>
+          <tr class="hi"><td>Specialist agents, a deterministic workflow and human gates</td><td>Parallel checks, enforced clocks and permissions, people on every exception</td><td><b>Recommended.</b> Needs model-risk governance, in-country model capacity and the Central Bank's non-objection</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The design · Agentic Trade Finance</title>
+<meta name="description" content="The design of agentic trade-finance examination: non-negotiables, permissions, the workflow, the five agents and signed approvals.">
+<meta name="author" content="Baptiste Ohanes">
+<link rel="canonical" href="https://baptisteohanes.github.io/design/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The design · Agentic Trade Finance">
+<meta property="og:description" content="The design of agentic trade-finance examination: non-negotiables, permissions, the workflow, the five agents and signed approvals.">
+<meta property="og:url" content="https://baptisteohanes.github.io/design/">
+<meta property="og:image" content="https://baptisteohanes.github.io/assets/img/cartoon-five-agents.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0061">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0061'/%3E%3Cpath d='M8 22 16 8l8 14z' fill='%23D12ACA'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/site.css?v=e5cc7eb4be">
+<script src="/assets/js/site.js?v=2c2e81cba1" defer></script>
+</head>
+<body class="s2">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-globe_location"/></svg><span>Agentic Trade Finance</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-text_bullet_list_square"/></svg></button>
+    <nav id="menu" class="menu" aria-label="Site"><a href="/why-act/">Why act</a><a href="/design/" aria-current="page">Design</a><a href="/proof/">Proof</a><a href="/trust/">Trust</a><a href="/the-ask/">The ask</a><a href="/deep-dives/">Deep dives</a><a href="/appendix/">Appendix</a><a class="kb" href="/knowbeforeyougo/">Know before you go</a><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination" title="Source code on GitHub"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg><span class="sr">Source code on GitHub</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="chap">
+  <div class="wrap">
+    <div class="num" aria-hidden="true">02</div>
+    <p class="crumbs">Part 02 of 05</p>
+    <h1>The design</h1>
+    <p>Autonomy written as permissions, approvals bound to evidence.</p>
+    <nav class="parts" aria-label="Parts"><a class="" href="/why-act/">01 · Why act</a><a class="on" href="/design/">02 · Design</a><a class="" href="/proof/">03 · Proof</a><a class="" href="/trust/">04 · Trust</a><a class="" href="/the-ask/">05 · The ask</a></nav>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Regulations above all</p>
+      <h2>Each rule closes off a tempting design</h2>
+      <p class="lede">Before choosing a single service, we listed what the bank can't negotiate. Each row rules out at least one tempting design, and the agents follow from the list.</p>
+    </div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Rule</th><th>Source</th><th>Design excluded</th></tr></thead>
+        <tbody>
+          <tr><td>An examiner decides compliance; one refusal within five banking days</td><td>ICC UCP 600, incorporated in the credit</td><td class="x">An agent that sends a refusal; a clock that lives in a model's context</td></tr>
+          <tr><td>The Sharia board approves structures, against AAOIFI</td><td>UAE Federal Decree-Law 6 of 2025</td><td class="x">An agent that approves a Murabaha sequence</td></tr>
+          <tr><td>Only Compliance releases a sanctions hold; only the MLRO decides on a suspicious report</td><td>UAE Decree-Law 10 of 2025; Cabinet Decision 74 of 2020</td><td class="x">A screening agent with a release tool; a status message that tips off</td></tr>
+          <tr><td>Every agent is a model: registered, validated, monitored, switchable off at once</td><td>CBUAE Model Management Standards</td><td class="x">Models that update themselves; a prompt change without a validation gate</td></tr>
+          <tr><td>Confidential customer data stays in the UAE, including what a model reads</td><td>CBUAE Outsourcing Regulation Art 6; PDPL; bank policy for inference</td><td class="x">Global and Data Zone model deployments</td></tr>
+          <tr><td>A sealed trail of every proposal, decision and evidence version, kept five years or more</td><td>UAE AML law; bank policy for the hash chain</td><td class="x">Logs an administrator can rewrite</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2 mt stagger">
+      <div class="callout"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-lock_closed"/></svg><p><b>Law goes into the structure</b>, where no prompt can reach it: an identity that lacks a tool, a check in code.</p></div>
+      <div class="callout"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-toolbox"/></svg><p><b>Policy goes into configuration</b>, which the bank can change without a release.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Autonomy, written as permissions</p>
+      <h2>What each agent may do, and can never do</h2>
+      <p class="lede">A level is only a label until it becomes a permission. The "never" column is what no instruction, injected or genuine, can make an agent do, because its identity has no tool for it.</p>
+    </div>
+    <div class="grid g3 stagger">
+      <div class="card agent"><div class="top"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-scan_text"/></svg></div><h3>Extraction <span class="lv l4">L4 earned</span></h3></div><div class="mayno"><div class="may"><b>May</b>Read its own presentation; write fields with confidence and page position</div><div class="never"><b>Never</b>Read another presentation, call bank systems, see screening or approvals</div></div><span class="who"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-person"/></svg> The examiner reviews fields under the threshold</span></div>
+      <div class="card agent"><div class="top"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-document_search"/></svg></div><h3>UCP 600 Examination <span class="lv l2">L2</span></h3></div><div class="mayno"><div class="may"><b>May</b>Read the credit and fields; search the licensed rulebook; run the citation check</div><div class="never"><b>Never</b>Read screening data, send messages or approve</div></div><span class="who"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-person"/></svg> The examiner decides</span></div>
+      <div class="card agent"><div class="top"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-scales"/></svg></div><h3>Sharia Structuring <span class="lv l2">L2</span></h3></div><div class="mayno"><div class="may"><b>May</b>Read contracts and events; search AAOIFI and HSA texts; run the sequence check</div><div class="never"><b>Never</b>Approve a structure, change fee rules or templates</div></div><span class="who"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-people_team"/></svg> The Sharia board decides</span></div>
+      <div class="card agent"><div class="top"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-shield_lock"/></svg></div><h3>Sanctions &amp; Goods Screening <span class="lv l3">L3</span></h3></div><div class="mayno"><div class="may"><b>May</b>Submit parties, vessels and goods to the engine; place a hold; raise an AML alert</div><div class="never"><b>Never</b>Release a hold, read alert outcomes, contact the customer</div></div><span class="who"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-shield_checkmark"/></svg> Compliance and the MLRO decide</span></div>
+      <div class="card agent"><div class="top"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-payment"/></svg></div><h3>Release &amp; Settlement <span class="lv l3">L3</span></h3></div><div class="mayno"><div class="may"><b>May</b>Read the approved case; get fees; submit to the payment API</div><div class="never"><b>Never</b>Hold SWIFT credentials, submit without valid approvals, change amounts</div></div><span class="who"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-signature"/></svg> The signers, verified by the payment hub</span></div>
+      <div class="card" style="background:linear-gradient(135deg,#0D0061,#3A1C9E);color:#fff;border:0"><p style="color:#fff;font-size:21px;font-weight:800;line-height:1.3">A hidden instruction can override a prompt. It can't conjure a missing permission.</p><p style="color:#C9CCF5;margin-top:14px;font-size:14px">L2 recommends and a person decides · L3 acts within limits set in code and by signed approvals · L4 acts within automated checks, still feeding a decision a person signs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Monday, 9:05 · before any agent reads a word</p>
+      <h2>Mariam's pack becomes evidence, page by page</h2>
+      <p class="lede">Five minutes after the courier pack lands, the file becomes evidence. Anything the reader isn't sure of goes to Mariam before any check is built on it.</p>
+    </div>
+    <div class="flow" data-anim="2600" style="--n:5">
+      <div class="step code" data-say="Every file is scanned for malware in the region, and the original is sealed with its hash."><p class="k">1</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-shield_checkmark"/></svg><b>Sealed</b><span>malware scan, original hashed</span></div>
+      <div class="step code" data-say="Prompt Shields checks every page for hidden instructions before any agent sees it."><p class="k">2</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg><b>Shielded</b><span>Prompt Shields on every page</span></div>
+      <div class="step code" data-say="Document Intelligence reads text, tables and word positions; the Urdu stamp stays beside its translation."><p class="k">3</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-scan_text"/></svg><b>Read</b><span>text, tables, positions</span></div>
+      <div class="step agentic" data-say="The extraction agent maps each document into a strict schema: every field carries a confidence and its place on the page."><p class="k">4</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-bot"/></svg><b>Structured</b><span>schema, confidence, page position</span></div>
+      <div class="step person" data-say="Code checks formats, totals and Hijri dates; anything under the threshold goes to Mariam, one decision per field."><p class="k">5</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-person"/></svg><b>Checked</b><span>doubts go to Mariam</span></div>
+    </div>
+    <p class="flow-cap" aria-live="polite"></p>
+    <div class="legend mt-s">
+      <span><span class="tag target">Target</span> L4 earned per document type and language, at a 99.5% lower bound</span>
+      <span><span class="tag measured">Measured</span> prototype: ten documents in about two minutes, 101 fields</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Mariam's file, the agentic way</p>
+      <h2>One file, several endings: every step is code or a signature</h2>
+      <p class="lede">The workflow of one presentation: the states it moves through, the human gates, and the clocks underneath. Agents only propose; deterministic code and signed human decisions drive every transition. Pick an ending.</p>
+    </div>
+    <div class="psm rv" style="--c:#00A3C4">
+      <div class="tabs" role="group" aria-label="Endings">
+        <button type="button" style="--c:#00A3C4" data-path="RECEIVED EXTRACTED UNDER_EXAMINATION AWAITING_DECISIONS CLEARED RELEASED SEALED" data-gates="G1 G2 G4" data-story="Mariam's clean file: examination, Sharia and screening run side by side. Mariam signs G1, the board signs G2 for the Murabaha, a second approver signs G4 above USD 100,000. The payment hub verifies the signatures itself, pays, and the record is sealed."><i></i>① A clean file</button>
+        <button type="button" style="--c:#F2711C" data-path="RECEIVED EXTRACTED UNDER_EXAMINATION AWAITING_DECISIONS REFUSED SEALED" data-gates="G1" data-story="A discrepancy: Mariam accepts the finding and signs G1 as a refusal. The notice goes out through TradeOps and the case is sealed. No payment instruction is ever created."><i></i>② A discrepancy</button>
+        <button type="button" style="--c:#0E9F6E" data-path="RECEIVED EXTRACTED UNDER_EXAMINATION AWAITING_DECISIONS AWAITING_HSA_RULING CLOSED_NO_RELEASE" data-gates="G2" data-story="A sale dated before possession: the board refers the case to the Higher Sharia Authority. The case is parked, settlement blocked, clocks running. The ruling is 'rejected', so the case closes and nothing is ever paid. Had it been endorsed, the case would return to the decisions with the ruling's reference."><i></i>③ Sale before possession</button>
+        <button type="button" style="--c:#D12ACA" data-path="RECEIVED EXTRACTED UNDER_EXAMINATION AWAITING_DECISIONS CLEARED RELEASED SEALED" data-gates="G1 G2 G3 G4" data-story="A hold overnight: after G1 and G2, a sanctions list changes and a hold goes into core banking. G4 is signed and still nothing is paid. Only when Compliance signs G3 does the payment go through, because Monday's approvals still cover exactly what they were about."><i></i>④ A hold overnight</button>
+      </div>
+      <div class="states">
+        <div class="st" data-id="RECEIVED"><b>RECEIVED</b>documents in, scanned · clocks start</div>
+        <div class="st" data-id="EXTRACTED"><b>EXTRACTED</b>layout, Prompt Shields, fields</div>
+        <div class="st" data-id="UNDER_EXAMINATION"><b>UNDER_ EXAMINATION</b>examination · Sharia · screening</div>
+        <div class="st" data-id="AWAITING_DECISIONS"><b>AWAITING_ DECISIONS</b>findings, memo, screening ready</div>
+        <div class="st" data-id="CLEARED"><b>CLEARED</b>every required gate signed</div>
+        <div class="st" data-id="RELEASED"><b>RELEASED</b>the payment hub verifies, then pays</div>
+        <div class="st" data-id="SEALED"><b>SEALED</b>decision record sealed</div>
+        <div class="st blank" aria-hidden="true"></div>
+        <div class="st blank" aria-hidden="true"></div>
+        <div class="st blank" aria-hidden="true"></div>
+        <div class="st end" data-id="AWAITING_HSA_RULING"><b>AWAITING_ HSA_RULING</b>parked · settlement blocked · clocks run</div>
+        <div class="st end" data-id="REFUSED"><b>REFUSED</b>notice issued via TradeOps</div>
+        <div class="st end" data-id="CLOSED_NO_RELEASE"><b>CLOSED_ NO_RELEASE</b>no payment instruction, ever</div>
+        <div class="st blank" aria-hidden="true"></div>
+      </div>
+      <div class="gatebar"><span>Gates:</span><span class="gate" data-g="G1">G1 · examiner</span><span class="gate" data-g="G2">G2* · Sharia board</span><span class="gate" data-g="G3">G3* · Compliance</span><span class="gate" data-g="G4">G4* · second approver</span><span>* only for a Murabaha, an open hold, or above USD 100,000</span></div>
+      <p class="story" aria-live="polite"></p>
+      <div class="clocks" aria-label="Banking-day clock">
+        <div><b>Day 0</b>presented</div><div><b>Day 1</b>examination</div><div class="esc"><b>Day 2</b>09:00 escalate</div><div class="esc"><b>Day 3</b>09:00 escalate</div><div class="esc"><b>Day 4</b>09:00 escalate</div><div class="dl"><b>Day 5</b>17:00 deadline</div>
+      </div>
+      <p class="small mt-s">A hold, a stopped agent or the manual queue can interrupt any open state; the clocks never stop. Banking days follow the Dubai calendar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">The five agents on Mariam's file</p>
+      <h2>Five specialists. People decide.</h2>
+      <p class="lede">Each one proposes inside its lane; nothing it writes moves the case forward.</p>
+    </div>
+    <figure class="toon rv" style="--i:1"><img src="/assets/img/cartoon-five-agents.webp" alt="Cartoon: five robot agents labelled extraction, examination, Sharia, screening and release sit in front of three people: an examiner, an approver and a Sharia scholar" loading="lazy"><figcaption>AI-generated illustration.</figcaption></figure>
+  </div>
+  <div class="wrap mt">
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Agent</th><th>On Mariam's file</th><th>Checked in code</th><th>Measured by</th><th>Who decides</th></tr></thead>
+        <tbody>
+          <tr><td>Document Extraction <span class="lv l4">L4</span></td><td>101 fields from ten documents, each pointing to its page</td><td>Schemas, totals, dates, cross-field rules</td><td>≥ 99.5% accepted-field accuracy before L4</td><td>Mariam, on any field under the threshold</td></tr>
+          <tr><td>UCP 600 Examination <span class="lv l2">L2</span></td><td>"Rice" against "Basmati rice 1121": no discrepancy, citing ISBP</td><td>Citation checker: clause in the licensed rulebook, quote in the documents</td><td>Recall ≥ examiners; precision ≥ 80%</td><td>Mariam, at G1</td></tr>
+          <tr><td>Sharia Structuring <span class="lv l2">L2</span></td><td>Sale contract dated before the bill of lading: a memo citing AAOIFI, deviation marked for referral</td><td>Sequence rules: promise, purchase, possession, sale</td><td>Sequence check 100%; memos accepted without rework</td><td>The Sharia board at G2; the HSA if referred</td></tr>
+          <tr><td>Sanctions &amp; Goods <span class="lv l3">L3</span></td><td>Both spellings of the consignee normalised and sent to the bank's engine</td><td>The engine alone decides a match; every result stored with its list version</td><td>Replay 100% identical; time to hold</td><td>Compliance at G3; the MLRO on a report</td></tr>
+          <tr><td>Release &amp; Settlement <span class="lv l3">L3</span></td><td>Waits, then prepares the instruction from approved data and the fee service</td><td>The payment hub checks every signature, open holds, and screens the final message</td><td>No release without approval; time to pay</td><td>The signers of G1 to G4, verified by the hub</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small mt-s">Thresholds are proposals for Model Risk. Each agent has its own animated walkthrough in the <a href="/deep-dives/#agents">deep dives</a>.</p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The high-level design</p>
+      <h2>Agents propose, the workflow disposes</h2>
+      <p class="lede">Five design decisions matter most.</p>
+    </div>
+    <div class="grid g5 stagger">
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_sync"/></svg></div><h3>A workflow, not a supervisor agent</h3><p>One Durable Functions orchestration per presentation, an explicit state graph and durable timers. A deadline can't be forgotten because it isn't in anyone's context window.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-fingerprint"/></svg></div><h3>Autonomy lives in identities</h3><p>One Entra Agent ID per agent; it reaches bank systems only through the MCP tools API Management gives it.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-signature"/></svg></div><h3>People sign; systems verify</h3><p>Each signature is a token from a hardware-held key, verified by the payment and hold-release APIs themselves.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg></div><h3>Code decides where law needs one answer</h3><p>Sanctions matching stays in the screening engine; the agent only normalises and explains.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-history"/></svg></div><h3>Every operation verifiable</h3><p>When the regulator asks "why?", the bank shows who proposed, who decided, when, on which evidence and under which versions.</p></div>
+    </div>
+    <div class="callout soft mt rv"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-lightbulb"/></svg><p><b>A deliberate departure from the brief.</b> The brief asks for a "transaction supervisor agent per letter of credit". There is one supervisor per letter of credit, but it is a deterministic orchestration, not a language model, because routing and legal clocks follow fixed rules. A read-only agent only narrates the case.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The design from above</p>
+      <h2>Who decides, what orchestrates, what agents can reach</h2>
+      <p class="lede">Read it top-down, in six layers: the people who decide, in one workbench; the deterministic workflow that owns state and clocks; the agents in Foundry Agent Service; the single tool door in API Management; the bank's systems of record; and data and evidence, all in UAE North.</p>
+    </div>
+    <figure class="fig rv"><a class="zoom" href="/assets/img/figure-logical-architecture.webp"><img src="/assets/img/figure-logical-architecture.webp" alt="Logical architecture in six layers: people who decide, orchestration, specialist agents, AI and decision services, bank systems of record, and data and evidence, with security and governance services alongside" loading="lazy" width="2400" height="1995"></a><figcaption>Logical architecture. Select the image to open it full size.</figcaption></figure>
+    <figure class="fig rv mt"><a class="zoom" href="/assets/img/figure-simplified-architecture.webp"><img src="/assets/img/figure-simplified-architecture.webp" alt="Simplified architecture on Azure: evidence intake, a deterministic core with the transaction supervisor and approval service, AI-assisted examination in Microsoft Foundry, the tool gateway and MCP adapters, bank systems that act, and the accountable people" loading="lazy" width="2400" height="1765"></a><figcaption>Simplified architecture on Azure: agents propose, a deterministic workflow disposes, accountable people sign, and the systems that move money check each signature against its evidence.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Services</p>
+      <h2>Services chosen, and what we set aside</h2>
+      <p class="lede">Every choice has a named alternative and a reason.</p>
+    </div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Component</th><th>Service chosen</th><th>Why</th><th>Set aside</th></tr></thead>
+        <tbody>
+          <tr><td>Case workflow</td><td>Durable Functions on zone-redundant Premium</td><td>Deterministic routing; clocks survive restarts</td><td class="x">A supervisor agent that plans the case</td></tr>
+          <tr><td>Agents</td><td>Foundry Agent Service, standard setup</td><td>Agent state in bank-owned stores, inside the bank's network</td><td class="x">Basic setup with Microsoft-managed storage</td></tr>
+          <tr><td>Agent identity</td><td>Microsoft Entra Agent ID, one per agent</td><td>The permission matrix becomes identities the gateway checks</td><td class="x">One shared application identity</td></tr>
+          <tr><td>Tool door</td><td>API Management with MCP tools, allow-lists, quotas, kill switch</td><td>One door, one log, one switch for every agent</td><td class="x">Agents calling bank systems directly</td></tr>
+          <tr><td>Reading</td><td>Document Intelligence via the Foundry resource</td><td>Fields with page positions: every finding points at the page</td><td class="x">A vision model alone</td></tr>
+          <tr><td>Approvals</td><td>Approval service, signing key in Key Vault Managed HSM</td><td>The systems that act verify the signature themselves</td><td class="x">An "approved" flag in a database</td></tr>
+          <tr><td>Models</td><td>GPT-5.1, one shared Regional Provisioned deployment, UAE North</td><td>Residency for inference; one 50-PTU block covers the load</td><td class="x">Global Standard and Data Zone Standard</td></tr>
+          <tr><td>Evidence</td><td>Hash-chained journal and immutable storage, sealed per case</td><td>Each record can be verified, not only retrieved</td><td class="x">Application logs as the audit trail</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Where agents aren't enough</p>
+      <h2>Binding every approval to the evidence it saw</h2>
+      <p class="lede">The scene for the Chief Compliance Officer to remember.</p>
+    </div>
+    <div class="split top">
+      <figure class="toon rv"><img src="/assets/img/cartoon-tuesday.webp" alt="Three-panel cartoon. Monday: three hands seal documents G1, G2 and G4, each linked to its evidence. Monday night: a list update puts a red hold padlock on a vault. Tuesday: a robot pushes a cart with a money bag to the payment hub, where the clerk says: Signatures valid. Hold open. Not today." loading="lazy"><figcaption>AI-generated illustration.</figcaption></figure>
+      <ol class="nums rv" style="--i:1">
+        <li><b>Monday afternoon, everyone signs.</b> Each signature is bound to a hash of what that person saw: Mariam's to her sign-off, the board's to the memo, the payment approver's to the instruction and its fee quote.</li>
+        <li><b>Monday night, a sanctions list changes.</b> The workflow re-screens every open presentation, the engine returns a potential match on the consignee, and a hold goes into core banking at once.</li>
+        <li><b>Tuesday morning, the release agent submits</b> with Monday's approvals. Every signature is genuine, and the payment hub refuses anyway: it sees the open hold, and its own final screening returns the same match.</li>
+        <li><b>Had the list changed nothing,</b> the payment would have gone through. If the fee quote expires overnight, the instruction changes, the hash no longer matches, and the approver signs a new one.</li>
+      </ol>
+    </div>
+    <p class="quote mt rv">An "approved" flag would have paid on Tuesday.</p>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="further">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Go further</p><h2 id="further">Read, explore, run it</h2></div>
+    <div class="grid g3 stagger">
+      <a class="card link" href="/knowbeforeyougo/"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-globe_location"/></svg></div><h3>Know before you go</h3><p>Trade finance, Islamic finance and UAE regulation: the context to read before the design.</p><span class="go">Open the briefing <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link" href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/Article/article.md"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-book_open"/></svg></div><h3>The article</h3><p>"Autonomy is a permission, not a prompt": the full design argument, with its tables and references.</p><span class="go">Read on GitHub <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link" href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg></div><h3>The demo</h3><p>The working prototype: workbench, workflow, agents, gateway, infrastructure as code and the scenario tests.</p><span class="go">Open the code <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="wrap"><nav class="pager" aria-label="Pages"><a class="prev" href="/why-act/"><small>Previous</small><b>Why act now</b></a><a class="next" href="/proof/"><small>Next</small><b>The proof</b></a></nav></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Legal notice</h2>
+        <p>A fictional bank, a fictional examiner and synthetic data. Every figure attributed to the bank is invented, and design targets, scenario figures and prototype measurements are labelled where they appear.</p>
+        <p>This site reflects the author's own views. It isn't official Microsoft documentation, and it isn't legal, regulatory or Sharia advice. Regulatory points summarise the author's reading of public sources in late 2026; confirm each one with your own Legal, Compliance and Sharia functions. Azure facts, availability and prices change often: check them again before any decision.</p>
+        <p>Microsoft, Azure and other Microsoft product names are trademarks of the Microsoft group of companies.</p>
+      </div>
+      <div>
+        <h2>The story</h2>
+        <ul><li><a href="/">Prologue</a></li><li><a href="/why-act/">01 · Why act now</a></li><li><a href="/design/">02 · The design</a></li><li><a href="/proof/">03 · The proof</a></li><li><a href="/trust/">04 · Trust</a></li><li><a href="/the-ask/">05 · The ask</a></li><li><a href="/deep-dives/">Deep dives</a></li><li><a href="/appendix/">Appendix</a></li></ul>
+      </div>
+      <div>
+        <h2>Go further</h2>
+        <ul>
+          <li><a href="/knowbeforeyougo/">Know before you go</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/Article/article.md">The article on GitHub</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo">The demo code on GitHub</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/Demo/docs/scenarios.md">The demo scenarios</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="credit">Baptiste Ohanes · Senior Cloud Solution Architect, Microsoft. Illustrations and photographs are AI-generated and have no documentary value; the interview voices are synthetic (Azure AI Speech). Icons: Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, MIT License. Animations respect your system's reduced-motion setting.</p>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chevron_down"/></svg></button>
+</body>
+</html>
