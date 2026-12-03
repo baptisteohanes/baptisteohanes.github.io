@@ -5,7 +5,7 @@ Each page is written to <slug>/index.html (the home page to index.html).
 Macros in page sources:
   {{i:name}}                       Fluent icon from assets/icons.svg
   {{fact}} {{target}} {{measured}} {{est}}   evidence labels
-  {{repo}} {{demo}} {{article}} {{scenarios}} GitHub links
+  {{repo}} {{demo}} {{scenarios}} GitHub links, {{article}} the Tech Community blog post
 """
 import html
 import pathlib
@@ -18,7 +18,7 @@ REPO = "https://github.com/baptisteohanes/multi-agent-trade-finance-examination"
 LINKS = {
     "repo": REPO,
     "demo": f"{REPO}/tree/main/Demo",
-    "article": f"{REPO}/blob/main/Article/article.md",
+    "article": "https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802",
     "scenarios": f"{REPO}/blob/main/Demo/docs/scenarios.md",
     "assets": f"{REPO}/tree/main/Assets",
 }
@@ -104,7 +104,7 @@ GO_FURTHER = """<section class="sec alt" aria-labelledby="further">
     <div class="head"><p class="eyebrow">Go further</p><h2 id="further">Read, explore, run it</h2></div>
     <div class="grid g3 stagger">
       <a class="card link" href="/knowbeforeyougo/"><div class="badge">{{i:globe_location}}</div><h3>Know before you go</h3><p>Trade finance, Islamic finance and UAE regulation: the context to read before the design.</p><span class="go">Open the briefing {{i:arrow_right}}</span></a>
-      <a class="card link" href="{{article}}"><div class="badge">{{i:book_open}}</div><h3>The article</h3><p>"Autonomy is a permission, not a prompt": the full design argument, with its tables and references.</p><span class="go">Read on GitHub {{i:arrow_right}}</span></a>
+      <a class="card link" href="{{article}}"><div class="badge">{{i:book_open}}</div><h3>The article</h3><p>"Autonomy is a permission, not a prompt": the full design argument, with its tables and references.</p><span class="go">Read on Tech Community {{i:arrow_right}}</span></a>
       <a class="card link" href="{{demo}}"><div class="badge">{{i:code}}</div><h3>The demo</h3><p>The working prototype: workbench, workflow, agents, gateway, infrastructure as code and the scenario tests.</p><span class="go">Open the code {{i:arrow_right}}</span></a>
     </div>
   </div>
@@ -141,7 +141,7 @@ def footer():
         <h2>Go further</h2>
         <ul>
           <li><a href="/knowbeforeyougo/">Know before you go</a></li>
-          <li><a href="{LINKS['article']}">The article on GitHub</a></li>
+          <li><a href="{LINKS['article']}">The article on Tech Community</a></li>
           <li><a href="{LINKS['demo']}">The demo code on GitHub</a></li>
           <li><a href="{LINKS['scenarios']}">The demo scenarios</a></li>
         </ul>

@@ -16,7 +16,7 @@ Source for <https://baptisteohanes.github.io>, served by GitHub Pages from the `
 | `/appendix/`       | Scope, decisions, accountability, Responsible AI, risks, reuse, lessons and sources        |
 | `/knowbeforeyougo/` | Know before you go briefing (standalone page)                                             |
 
-The site links to the [demo code](https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo) and the [article](https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/Article/article.md) in the companion repository.
+The site links to the [demo code](https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo) and the [article on the Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802) in the companion repository.
 
 ## How it's built
 
@@ -28,7 +28,7 @@ The pages are plain HTML, CSS and JavaScript with no framework and no Jekyll bui
 * `assets/icons.svg` is a sprite of Fluent UI System Icons (MIT License).
 * `assets/img/` and `assets/video/` hold the figures, AI-generated illustrations, and the demo highlight clips with their posters.
 
-Page sources support a few macros: `{{i:name}}` for an icon from the sprite, `{{fact}}`, `{{target}}`, `{{measured}}` and `{{est}}` for evidence labels, and `{{repo}}`, `{{demo}}`, `{{article}}`, `{{scenarios}}` and `{{assets}}` for links to the companion repository.
+Page sources support a few macros: `{{i:name}}` for an icon from the sprite, `{{fact}}`, `{{target}}`, `{{measured}}` and `{{est}}` for evidence labels, and `{{repo}}`, `{{demo}}`, `{{scenarios}}` and `{{assets}}` for links to the companion repository, and `{{article}}` for the Tech Community blog post.
 
 After editing a page, the stylesheet or the script, rebuild and preview from the repository root:
 
