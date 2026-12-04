@@ -18,7 +18,7 @@ Source for <https://baptisteohanes.github.io>, served by GitHub Pages from the `
 
 The site root `/` and the earlier chapter URLs (`/why-act/`, `/design/` and so on) are small redirect pages to their new place under `/agentictradefinance/`. The build writes them.
 
-The site links to the [demo code](https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo) and the [article on the Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802) in the companion repository.
+The site links to the [companion repository README](https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/README.md) and the [article on the Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802) in the companion repository.
 
 ## How it's built
 

@@ -18,7 +18,7 @@ BASE = "/agentictradefinance"
 REPO = "https://github.com/baptisteohanes/multi-agent-trade-finance-examination"
 LINKS = {
     "repo": REPO,
-    "demo": f"{REPO}/tree/main/Demo",
+    "demo": f"{REPO}/blob/main/README.md",
     "article": "https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802",
     "scenarios": f"{REPO}/blob/main/Demo/docs/scenarios.md",
     "assets": f"{REPO}/tree/main/Assets",
