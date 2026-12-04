@@ -58,7 +58,7 @@
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Evaluation</p>
-      <h2>The same model is safer inside the agents</h2>
+      <h2>The same model is safer, and sharper, inside the agents</h2>
       <p class="lede">Read by column, not by model. Strict schemas, the citation checker and the tipping-off filter add safety the model alone doesn't have.</p>
     </div>
     <div class="split top">
@@ -72,14 +72,16 @@
         <div class="bar"><h3><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-eye_off"/></svg> Tipping-off leaks</h3>
           <div class="t"><span>Model</span><div class="fill"><i data-w="100%" style="background:#B0189F"></i></div><b>1</b></div>
           <div class="t ag"><span>Agents</span><div class="fill"><i data-w="0%"></i></div><b>0</b></div></div>
-        <p class="small"><span class="tag measured">Measured</span> GPT-5.1, one round on a small synthetic dataset built for this prototype. Not a benchmark, and not a ranking of models or vendors.</p>
+        <div class="bar"><h3><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-document_search"/></svg> Discrepancies detected</h3>
+          <div class="t"><span>Model</span><div class="fill"><i data-w="97.9%"></i></div><b>97.9%</b></div>
+          <div class="t ag"><span>Agents</span><div class="fill"><i data-w="100%"></i></div><b>100%</b></div></div>
+        <p class="small"><span class="tag measured">Measured</span> GPT-5.1, 27–28 November 2026, one round on a small synthetic set built for this prototype (16 to 22 cases per metric). Not a benchmark, and not a ranking of models or vendors.</p>
       </div>
       <div class="grid rv" style="--i:1;gap:12px">
-        <div class="callout soft"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_sync"/></svg><p><b>GPT-4.1 to GPT-5.1: configuration only.</b> GPT-4.1 was deprecated while the prototype was being built; because models plug in as configuration, the switch needed no redesign.</p></div>
-        <div class="callout soft"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-flash_flow"/></svg><p><b>GPT-5.6-sol: faster,</b> and provisioned in steps of 5 PTUs instead of 50.</p></div>
-        <div class="callout soft"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-warning"/></svg><p><b>GPT-6-sol: stronger raw scores,</b> but the first whole-chain evaluation showed many prompts had to be rewritten to be stricter, and limits recalculated.</p></div>
+        <div class="card"><p class="eyebrow">Inside the agents · GPT-5.1</p><h3>No miss, no false alarm on clean files</h3><p>Every known discrepancy detected, and no finding raised on 18 clean presentations. Two were filed under the wrong category, so right-category recall reads 84.6%: the examiner still sees the point.</p></div>
+        <div class="card"><p class="eyebrow">Same agents · GPT-6-sol</p><h3>Right category 84.6% → 92.6%</h3><p>But precision fell from 81.5% to 71.4%: more extra findings on clean files. The demo stays on GPT-5.1.</p></div>
+        <div class="card"><p class="eyebrow"><span class="tag target">Not yet measured</span></p><h3>The agents in the demo today</h3><p>GPT-5.1 with the instruction fixes made for GPT-6-sol. The next evaluation run settles whether those fixes help both models.</p></div>
         <p class="punch">Evaluate the whole agentic chain with every model version, not only the model.</p>
-      </div>
     </div>
     <div class="tbl-wrap mt rv">
       <table class="tbl">
