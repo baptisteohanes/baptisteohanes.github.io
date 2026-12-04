@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appendix · Agentic Trade Finance</title>
+<meta name="description" content="Backup material: scope, twenty design decisions, accountability, Responsible AI, secrets, cost model, risks, reuse, lessons and sources.">
+<meta name="author" content="Baptiste Ohanes">
+<link rel="canonical" href="https://baptisteohanes.github.io/agentictradefinance/appendix/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Appendix · Agentic Trade Finance">
+<meta property="og:description" content="Backup material: scope, twenty design decisions, accountability, Responsible AI, secrets, cost model, risks, reuse, lessons and sources.">
+<meta property="og:url" content="https://baptisteohanes.github.io/agentictradefinance/appendix/">
+<meta property="og:image" content="https://baptisteohanes.github.io/assets/img/cartoon-five-agents.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0061">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0061'/%3E%3Cpath d='M8 22 16 8l8 14z' fill='%23D12ACA'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/site.css?v=c7a595cf9d">
+<script src="/assets/js/site.js?v=2c2e81cba1" defer></script>
+</head>
+<body class="sA">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/agentictradefinance/"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-globe_location"/></svg><span>Agentic Trade Finance</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-text_bullet_list_square"/></svg></button>
+    <nav id="menu" class="menu" aria-label="Site"><a href="/agentictradefinance/why-act/">Why act</a><a href="/agentictradefinance/design/">Design</a><a href="/agentictradefinance/proof/">Proof</a><a href="/agentictradefinance/trust/">Trust</a><a href="/agentictradefinance/the-ask/">The ask</a><a href="/agentictradefinance/deep-dives/">Deep dives</a><a href="/agentictradefinance/appendix/" aria-current="page">Appendix</a><a class="kb" href="/knowbeforeyougo/">Know before you go</a><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination" title="Source code on GitHub"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg><span class="sr">Source code on GitHub</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="chap">
+  <div class="wrap" style="grid-template-columns:1fr">
+    
+    <p class="crumbs">Agentic Trade Finance · backup</p>
+    <h1>Appendix</h1>
+    <p>Scope, decisions, accountability, Responsible AI, risks, reuse, lessons and sources.</p>
+    <nav class="parts" aria-label="Parts"><a class="" href="/agentictradefinance/why-act/">01 · Why act</a><a class="" href="/agentictradefinance/design/">02 · Design</a><a class="" href="/agentictradefinance/proof/">03 · Proof</a><a class="" href="/agentictradefinance/trust/">04 · Trust</a><a class="" href="/agentictradefinance/the-ask/">05 · The ask</a></nav>
+  </div>
+</section>
+<section class="sec" style="padding-bottom:30px">
+  <div class="wrap">
+    <nav class="toc rv" aria-label="On this page">
+      <a href="#scope">Scope</a><a href="#poc">The deployed prototype</a><a href="#decisions">Twenty decisions</a><a href="#accountability">Accountability</a><a href="#aml-closure">Closing AML findings</a><a href="#rai">Responsible AI</a><a href="#secrets">Secrets</a><a href="#cost-model">Cost model</a><a href="#risks">Risks</a><a href="#reuse">Reuse</a><a href="#lessons">Lessons</a><a href="#built">How it was built</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="scope" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Scope</p><h2>What's in, and what's deliberately out</h2></div>
+    <div class="grid g2 stagger">
+      <div class="card"><h3>In the design</h3><ul class="ticks mt-s">
+        <li>Five agents, their permissions and their controls</li>
+        <li>The deterministic workflow, gates and legal clocks</li>
+        <li>Integration with trade finance, core banking, screening and the payment hub, through APIs</li>
+        <li>Evidence, security, operations and resilience</li>
+        <li>The model-risk lifecycle, from registration to retirement</li>
+      </ul></div>
+      <div class="card"><h3>Deliberately out</h3><ul class="ticks no mt-s">
+        <li>Designing core banking, the screening engine or the payment hub: they stay the systems of record</li>
+        <li>Model-based sanctions matching: the engine decides, models explain</li>
+        <li>Any agent that sends a refusal, releases a hold or approves a structure</li>
+        <li>Electronic presentations under eUCP, in the first release</li>
+        <li>Customer onboarding, and the legal and contractual work (the platform produces their evidence)</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="poc">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">The deployed prototype</p>
+      <h2>What actually runs in the demo estate</h2>
+      <ul class="ticks">
+        <li>Nine compute apps and one operations job: the workbench, the approval service, the workflow on Functions Flex with the Durable Task Scheduler, a documents service with a malware-scanning sidecar, MCP adapters, four simulated bank systems and an operations runner</li>
+        <li>A Foundry account with six projects, one agent each, on GPT-5.1 Global Standard deployments</li>
+        <li>API Management as the single tool door: 21 tools on 8 MCP servers, a per-agent allow-list, kill switch, rate limit and daily quota</li>
+        <li>Deployed with <code>azd up</code> into one resource group and removed with <code>azd down</code></li>
+      </ul>
+      <p class="small">Differences from the target design: Global Standard instead of Regional Provisioned in UAE North, one resource group, no disaster recovery. Each is in the deviations register.</p>
+      <div class="ctas"><a class="btn dark" href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg> Open the demo code</a></div>
+    </div>
+    <figure class="fig rv" style="--i:1"><a class="zoom" href="/assets/img/workbench.webp"><img src="/assets/img/workbench.webp" alt="Three workbench screens: case list, field review and G1 signature" loading="lazy" width="1768" height="1125"></a><figcaption>The prototype workbench, synthetic data.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="decisions">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Decisions</p><h2>Twenty design decisions, each with its alternatives</h2><p class="lede">The high-level design records each decision with the alternatives considered and what the bank accepts in return.</p></div>
+    <ol class="nums cols2 rv">
+      <li>Keep every store and every inference in the UAE</li>
+      <li>Models only on Regional Provisioned in UAE North, versions pinned</li>
+      <li>Foundry Agent Service, standard setup, inside the bank's network</li>
+      <li>A deterministic workflow owns state, clocks and gates</li>
+      <li>Every human decision is a signed approval that systems verify</li>
+      <li>One identity per agent, only the tools its autonomy allows</li>
+      <li>Extraction earns L4 with confidence routing, schemas and sampling</li>
+      <li>A licensed, versioned rulebook; every citation verified in code</li>
+      <li>Sanctions matching stays deterministic; models explain</li>
+      <li>Murabaha sequencing in code; the agent drafts, never decides</li>
+      <li>Payments released outside the SWIFT zone, through a verifying API</li>
+      <li>Evidence as a product: one sealed record per presentation</li>
+      <li>Private endpoints only, one controlled exit</li>
+      <li>Keys, operator access and support under the bank's control</li>
+      <li>Minimise personal data; privacy rules configurable</li>
+      <li>Run every agent as a governed model</li>
+      <li>Zone failure, in-country recovery, a manual fallback with live clocks</li>
+      <li>Outsourcing evidence and an exit path built in</li>
+      <li>People decide only in the workbench, inside Teams</li>
+      <li>Make every operation provable</li>
+    </ol>
+    <p class="small mt-s">The prototype adds seven architecture decision records of its own: per-agent Foundry projects, one kill-switch writer, the app boundary, the gateway tier and quota, the approval-token trust model, private networking under policy, and the deployment identity.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="accountability">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Accountability</p><h2>Who is accountable for what</h2><p class="lede">If an agent is wrong, the person who signed is accountable, on evidence the record keeps.</p></div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Decision or control</th><th>Accountable</th><th>How the design enforces it</th></tr></thead>
+        <tbody>
+          <tr><td>Documentary compliance (G1)</td><td>Examiner; team lead for an edited finding</td><td>Only the Examiner role signs G1; an editor can't approve their own edit</td></tr>
+          <tr><td>Murabaha structure (G2) and the HSA ruling</td><td>Sharia board</td><td>No agent holds an approval tool</td></tr>
+          <tr><td>Hold release (G3, built); retain (target)</td><td>Compliance officer, one signer</td><td>The hold-release API accepts only a Compliance token bound to the hold; a released hold never closes an alert or a finding</td></tr>
+          <tr><td>Alert disposition, second signer for high severity (target); suspicious-transaction report</td><td>Compliance officers; the MLRO files the report</td><td>A different second Compliance user co-signs; the report stays in the bank's AML system</td></tr>
+          <tr><td>Control-finding closure (outside the platform)</td><td>Assurance authority; the regulator where applicable</td><td>Independent sign-off in the bank's own systems; deployment or evidence alone never closes it</td></tr>
+          <tr><td>Payment above the limit (G4)</td><td>Second approver</td><td>The payment hub refuses any earlier signer</td></tr>
+          <tr><td>Stop an agent · re-arm it</td><td>Model owner · Head of trade operations</td><td>Separate roles, each with a fresh sign-in, both journalled</td></tr>
+          <tr><td>Agent validation and release thresholds</td><td>Model Risk, Model Oversight Committee</td><td>Registry, pinned versions, golden sets</td></tr>
+          <tr><td>The six guardrails at 100%</td><td>Chief Compliance Officer (proposed)</td><td>Pass or fail per phase; a breach is an incident</td></tr>
+          <tr><td>Success measures</td><td>Head of Wholesale Banking</td><td>The scorecard, from the first phase</td></tr>
+          <tr><td>Platform operations and policy exemptions</td><td>Head of cloud platform</td><td>Operating model and RACI before phase 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="aml-closure">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Closing AML findings · for the Chief Compliance Officer</p>
+      <h2>Two outcomes, measured separately</h2>
+      <p class="lede">What "closed" means, and what the platform does and doesn't close. Status on 4 December 2026.</p>
+      <div class="legend mt-s"><span><span class="tag built">Built</span> in the demo</span><span><span class="tag build">In build</span> target</span><span><span class="tag outside">Outside the platform</span></span></div>
+    </div>
+    <h3 class="rv">1 · Control findings <span class="small">bank level, for example the regulator's finding on inconsistent screening</span></h3>
+    <div class="flow mt-s" style="--n:4">
+      <div class="step data"><p class="k">1</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-flag"/></svg><b>Open finding</b><span>The regulator or an audit cites inconsistent screening. Held in the bank's findings register.</span><span class="tag outside">Outside</span></div>
+      <div class="step code"><p class="k">2</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-shield_checkmark"/></svg><b>Consistent screening controls</b><span>One matching authority, results stored with list version and settings, replay, re-screening on every list change.</span><span class="tag built">Built</span></div>
+      <div class="step code"><p class="k">3</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-data_bar_vertical"/></svg><b>Effectiveness evidenced</b><span>An evidence report exists in the back end, not yet on the workbench. Evidence of effectiveness, not closure.</span><span class="tag build">In build</span></div>
+      <div class="step person"><p class="k">4</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-signature"/></svg><b>Formally accepted = closed</b><span>By the assurance authority, plus the regulator where applicable. Deployment alone is not closure.</span><span class="tag outside">Outside</span></div>
+    </div>
+    <h3 class="rv mt">2 · Screening alerts <span class="small">each transaction: a potential sanctions match, trade-based laundering or dual-use goods</span></h3>
+    <div class="flow mt-s" style="--n:3">
+      <div class="step agentic"><p class="k">1</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-lock_closed"/></svg><b>Hold and raise an alert</b><span>The agent, at L3. It never releases, never says "false positive" and never recommends a report.</span><span class="tag built">Built</span></div>
+      <div class="step person"><p class="k">2</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-shield_checkmark"/></svg><b>Compliance decides</b><span>G3 with step-up sign-in. The signed token is checked again by core banking and the payment hub. One signer.</span><span class="tag built">Built for release</span></div>
+      <div class="step person"><p class="k">3</p><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-checkmark_circle"/></svg><b>Three outcomes</b><span>Each recorded with a reason code and rationale.</span><span class="tag build">In build</span></div>
+    </div>
+    <div class="grid g3 mt-s stagger">
+      <div class="card"><h3>Cleared</h3><p>The hold is released, then the payment. <span class="tag built">Release built</span></p><p>Reason code, rationale and alert disposition. <span class="tag build">In build</span></p></div>
+      <div class="card"><h3>Confirmed</h3><p>Retain: the money stays frozen, the case ends without release, and nothing releases it later. Freeze and report completion are recorded. <span class="tag build">In build</span></p></div>
+      <div class="card"><h3>Transferred</h3><p>A named investigation accepts it. Only the screening task closes; the hold stays. <span class="tag build">In build</span></p><p>Report decisions stay in the bank's AML system. <span class="tag outside">Outside</span></p></div>
+    </div>
+    <div class="callout soft mt-s rv"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-people_team"/></svg><p><b>High-severity alerts:</b> a different, second Compliance officer co-signs. <span class="tag build">In build</span></p></div>
+    <div class="head rv mt" style="margin-bottom:16px"><h3>Measured separately, never combined</h3><p class="small">Each item is counted once. A zero denominator shows "not applicable", never 100%. Deadlines come from bank policy.</p></div>
+    <div class="grid g3 stagger">
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-flag"/></svg><p class="eyebrow">Measure 1</p><h3>Control findings</h3><div class="v" style="font-size:24px">Accepted ÷ in-scope</div><p>from the bank's findings register</p></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg><p class="eyebrow">Measure 2</p><h3>Screening alerts</h3><div class="v" style="font-size:24px">Dispositioned ÷ raised</div><p>plus overdue unresolved alerts, including earlier periods</p></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-search"/></svg><p class="eyebrow">Measure 3</p><h3>Investigations</h3><div class="v" style="font-size:24px">Open and closed counts</div><p>from the bank's AML system, with no content</p></div>
+    </div>
+    <p class="quote mt rv">A released hold is not a closed finding. Release alone never closes an alert or a regulatory finding.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="rai">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Responsible AI</p><h2>What's in place, and what's still open</h2><p class="lede">The Responsible AI standard is partly met, and each open item has an owner.</p></div>
+    <div class="grid g2 stagger">
+      <div class="card"><h3>In place in the design</h3><ul class="ticks mt-s">
+        <li>Human oversight: a named person signs every regulated decision</li>
+        <li>Transparency: citations, evidence beside each page, AI drafts labelled as proposals</li>
+        <li>Reliability and safety: golden sets, release thresholds, a red team in every corridor language, a kill switch</li>
+        <li>Privacy: UAE residency for data and inference, data minimisation, configurable privacy rules</li>
+        <li>Accountability: a model registry, signed decisions, sealed records</li>
+      </ul></div>
+      <div class="card"><h3>Still open, with an owner</h3><ul class="ticks todo mt-s">
+        <li>Name a Responsible AI standard: adopt Microsoft's Responsible AI principles or the NIST AI RMF (Model Oversight Committee, phase 1)</li>
+        <li>Measure fairness: add slices to the screening evaluations, false positives and misses by name script and corridor, because transliterated names are where a model could treat customers unevenly</li>
+        <li>Review the policy every quarter</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="secrets">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Secrets</p><h2>Where are the secrets?</h2><p class="lede">There are no standing application secrets in the control path.</p></div>
+    <div class="grid g3 stagger">
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-person"/></svg></div><h3>People</h3><p>Entra sign-in, and a fresh authentication at every gate. No shared accounts, no passwords in the workbench.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-bot"/></svg></div><h3>Agents</h3><p>One identity each. The gateway validates an Entra token per agent role; no API key sits in a prompt or a tool.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-key"/></svg></div><h3>Approval key</h3><p>Non-exportable, in Key Vault (Managed HSM in production). No agent can reach it; systems verify with the pinned public key.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-server"/></svg></div><h3>Services</h3><p>Managed identities between services; Storage, Key Vault and SQL behind private endpoints.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-payment"/></svg></div><h3>SWIFT</h3><p>The release agent never holds SWIFT credentials: the payment hub does, and it checks every approval first.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-warning"/></svg></div><h3>Prototype exceptions</h3><p>A sandbox-only deployment identity with tenant-wide rights, and test-persona credentials in an operator-only encrypted file. Both are documented deviations, removed at the end of the demo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="cost-model">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Cost model</p><h2>Assumptions to challenge first</h2><p class="lede">Documents per presentation and the Murabaha share change the people load more than the platform cost.</p></div>
+    <div class="tbl-wrap rv">
+      <table class="tbl">
+        <thead><tr><th>Assumption</th><th>Value used</th><th>What moves if it's wrong</th></tr></thead>
+        <tbody>
+          <tr><td>Volume</td><td>150,000 documents a year; 300,000 at double volume</td><td>Reserved capacity and cost per document</td></tr>
+          <tr><td>Presentation size</td><td>9 documents on average (8, or 10 with Murabaha paperwork)</td><td>Presentations a year and cost per presentation</td></tr>
+          <tr><td>Murabaha share</td><td>50% (sensitivity 25% to 100%)</td><td>Sharia board load: 18 to 60 approvals a banking day today; model capacity unchanged</td></tr>
+          <tr><td>Peak hour</td><td>Twice the average</td><td>Headroom on reserved capacity, burst delay</td></tr>
+          <tr><td>Model capacity</td><td>50 PTUs at USD 3,444 per PTU-year reservation (term to confirm)</td><td>USD 172,200 a year; the same capacity paid by the hour costs about USD 1.03m</td></tr>
+          <tr><td>Faster models</td><td>GPT-5.6-sol provisions in steps of 5 PTUs instead of 50</td><td>Could cut capacity cost, only if it passes the whole-chain evaluation</td></tr>
+          <tr><td>Staff cost</td><td>Held by the bank</td><td>The CFO's number: cost per correctly examined presentation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small mt-s">UAE North list prices from the Azure Retail Prices API, November 2026. Every price needs a quote.</p>
+  </div>
+</section>
+
+<section class="sec" id="risks">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Risks</p><h2>Eight risks, each with a treatment</h2></div>
+    <div class="grid g4 stagger">
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-document_error"/></svg></div><h3>A wrong discrepancy call</h3><p>Examiners approve every call; releases gated on proven accuracy.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-bug"/></svg></div><h3>Hidden instructions</h3><p>Prompt Shields, strict schemas, least-privilege tools, no internet.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-gauge"/></svg></div><h3>In-country model capacity</h3><p>Reserve early, size for peak, rehearse the manual fallback.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-calendar_clock"/></svg></div><h3>Regulatory timeline</h3><p>Start the Central Bank non-objection file at launch: it sets the pace.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-certificate"/></svg></div><h3>Content licences</h3><p>License ICC and AAOIFI texts before they enter the search index.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-people_team"/></svg></div><h3>Sharia board acceptance</h3><p>Co-design the memo format and evidence standard with the board.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-person"/></svg></div><h3>Examiner skills fade</h3><p>Keep sampling checks and complex files with examiners.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-cloud"/></svg></div><h3>Reliance on one provider</h3><p>A model gateway, open export formats and a documented exit plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="reuse">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Reuse</p><h2>Where the pattern travels, and where it doesn't</h2></div>
+    <div class="split top">
+      <div class="rv"><h3>Other desks with a clock and a signature</h3>
+        <div class="tbl-wrap mt-s"><table class="tbl" style="min-width:0">
+          <thead><tr><th>Desk</th><th>Code decides</th><th>Who signs</th></tr></thead>
+          <tbody>
+            <tr><td>Insurance claims</td><td>Policy limits and exclusions</td><td>Claims handler</td></tr>
+            <tr><td>Customs brokerage</td><td>Tariff classification and duty</td><td>Licensed broker</td></tr>
+            <tr><td>Onboarding and KYC</td><td>Sanctions and PEP matching</td><td>Compliance officer</td></tr>
+            <tr><td>Supply-chain finance</td><td>Eligibility and concentration</td><td>Credit officer</td></tr>
+            <tr><td>Guarantees and standbys</td><td>Expiry and amount checks</td><td>Guarantee officer</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rv" style="--i:1"><h3>When it doesn't fit</h3><ul class="ticks no mt-s">
+        <li>No regulation or policy names who decides: an assistant that drafts is enough</li>
+        <li>The checks can't be written down as a rulebook passage or a rule in code</li>
+        <li>A team already meets the deadline with a checklist at low volume</li>
+        <li>Residency rules out every model you can reach</li>
+        <li>The answer is needed in milliseconds, as in instant-payment screening</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="lessons">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Lessons</p><h2>What we would tell another architect on Monday</h2></div>
+    <ol class="nums cols2 rv">
+      <li>Map decision rights before you draw agents: who decides, under which clock?</li>
+      <li>Write autonomy as a permission matrix, one identity per agent, with an "it can never" column</li>
+      <li>Give time to a deterministic workflow: legal deadlines belong in durable timers</li>
+      <li>Bind every approval to the evidence it saw, and let the system that acts verify it</li>
+      <li>Enforce residency with allow-lists, and query the model catalogue in each subscription</li>
+      <li>Budget for the controls your region lacks: they're components with owners and tests</li>
+      <li>Plan recovery around the model, not the runtime: without an in-country model, recovery is people</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="built">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">How it was built</p><h2>Built by a squad of agents, governed like the solution</h2><p class="lede">The point isn't speed: the build process followed the same rule as the product.</p></div>
+    <div class="grid g4 stagger">
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_sync"/></svg></div><h3>Research, plan, build, review</h3><p>A squad of agents: researcher, lead, implementor, reviewer, Azure architect, infrastructure-as-code author, deployer, cost, security, Responsible AI and observability planners, a challenger and a scribe.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-hand_right"/></svg></div><h3>People at the gates</h3><p>Every deployment sat behind an impactful-action gate, and each decision was logged with its owner, over more than 400 squad turns.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-cube"/></svg></div><h3>What it produced</h3><p>364 source files, 136 test files, 52 scenario definitions checked by an oracle and 28 Bicep files, deployed with <code>azd up</code> and removed with <code>azd down</code>.</p></div>
+      <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-signature"/></svg></div><h3>The same principle</h3><p>Agents propose, people approve. Nothing was deployed, and nothing is paid, without a human decision.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="sources">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Sources</p><h2>Sources</h2></div>
+    <ol class="nums rv">
+      <li>ICC, UCP 600, Arts 5, 14 and 16; ISBP 821 (2023)</li>
+      <li>UAE Federal Decree-Law 6 of 2025, Art 24; HSA Resolution 18/3/2018; AAOIFI Shari'ah Standards 8 and 14</li>
+      <li>UAE Federal Decree-Law 10 of 2025; Cabinet Resolution 134 of 2025; Cabinet Decision 74 of 2020; FATF Recommendations; CBUAE guidance on trade-based money laundering (2025)</li>
+      <li>CBUAE Model Management Standards: <a href="https://rulebook.centralbank.ae/en/entiresection/4893">rulebook.centralbank.ae</a>; CBUAE AI Guidance Note (11 February 2026)</li>
+      <li>CBUAE Outsourcing Regulation for Banks, Art 6: <a href="https://rulebook.centralbank.ae/en/rulebook/outsourcing-regulation-banks">rulebook.centralbank.ae</a></li>
+      <li>WAM news agency, CBUAE enforcement announcements, 24 June and 30 October 2026: <a href="https://www.wam.ae/en/article/c3051du-cbuae-imposes-financial-penalty-aed200000000">wam.ae</a></li>
+      <li>Microsoft Learn: <a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types">deployment types for Foundry Models</a>; provisioned throughput sizing; model retirements</li>
+      <li>Microsoft Learn: Prompt Shields; Content Safety and Defender for Cloud regional availability</li>
+      <li>Microsoft Learn: <a href="https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview">Durable Functions overview</a>; AI agent orchestration patterns</li>
+      <li>Microsoft Learn: Foundry Local on Azure Local</li>
+      <li>UAE Federal Decree-Law 45 of 2021 (PDPL), Arts 2, 18 and 22</li>
+    </ol>
+    <p class="small mt">Azure facts, availability and prices were checked between 3 and 29 November 2026. Regulatory points summarise the author's reading; confirm them with your Legal, Compliance and Sharia functions. Fictional scenario; not legal, regulatory or Sharia advice.</p>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="further">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Go further</p><h2 id="further">Read, explore, run it</h2></div>
+    <div class="grid g3 stagger">
+      <a class="card link" href="/knowbeforeyougo/"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-globe_location"/></svg></div><h3>Know before you go</h3><p>Trade finance, Islamic finance and UAE regulation: the context to read before the design.</p><span class="go">Open the briefing <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link" href="https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-book_open"/></svg></div><h3>The article</h3><p>"Autonomy is a permission, not a prompt": the full design argument, with its tables and references.</p><span class="go">Read on Tech Community <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link" href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg></div><h3>The demo</h3><p>The working prototype: workbench, workflow, agents, gateway, infrastructure as code and the scenario tests.</p><span class="go">Open the code <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="wrap"><nav class="pager" aria-label="Pages"><a class="prev" href="/agentictradefinance/deep-dives/"><small>Previous</small><b>Deep dives</b></a></nav></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Legal notice</h2>
+        <p>A fictional bank, a fictional examiner and synthetic data. Every figure attributed to the bank is invented, and design targets, scenario figures and prototype measurements are labelled where they appear.</p>
+        <p>This site reflects the author's own views. It isn't official Microsoft documentation, and it isn't legal, regulatory or Sharia advice. Regulatory points summarise the author's reading of public sources in late 2026; confirm each one with your own Legal, Compliance and Sharia functions. Azure facts, availability and prices change often: check them again before any decision.</p>
+        <p>Microsoft, Azure and other Microsoft product names are trademarks of the Microsoft group of companies.</p>
+      </div>
+      <div>
+        <h2>The story</h2>
+        <ul><li><a href="/agentictradefinance/">Prologue</a></li><li><a href="/agentictradefinance/why-act/">01 · Why act now</a></li><li><a href="/agentictradefinance/design/">02 · The design</a></li><li><a href="/agentictradefinance/proof/">03 · The proof</a></li><li><a href="/agentictradefinance/trust/">04 · Trust</a></li><li><a href="/agentictradefinance/the-ask/">05 · The ask</a></li><li><a href="/agentictradefinance/deep-dives/">Deep dives</a></li><li><a href="/agentictradefinance/appendix/">Appendix</a></li></ul>
+      </div>
+      <div>
+        <h2>Go further</h2>
+        <ul>
+          <li><a href="/knowbeforeyougo/">Know before you go</a></li>
+          <li><a href="https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802">The article on Tech Community</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo">The demo code on GitHub</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/Demo/docs/scenarios.md">The demo scenarios</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="credit">Baptiste Ohanes · Senior Cloud Solution Architect, Microsoft. Illustrations and photographs are AI-generated and have no documentary value; the interview voices are synthetic (Azure AI Speech). Icons: Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, MIT License. Animations respect your system's reduced-motion setting.</p>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chevron_down"/></svg></button>
+</body>
+</html>

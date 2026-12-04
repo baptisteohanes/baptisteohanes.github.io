@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomy is a permission, not a prompt</title>
+<meta name="description" content="Agentic trade-finance examination inside a regulator&#x27;s boundary: the story, the design, the proof, the trust case and the ask.">
+<meta name="author" content="Baptiste Ohanes">
+<link rel="canonical" href="https://baptisteohanes.github.io/agentictradefinance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autonomy is a permission, not a prompt">
+<meta property="og:description" content="Agentic trade-finance examination inside a regulator&#x27;s boundary: the story, the design, the proof, the trust case and the ask.">
+<meta property="og:url" content="https://baptisteohanes.github.io/agentictradefinance/">
+<meta property="og:image" content="https://baptisteohanes.github.io/assets/img/cartoon-five-agents.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0061">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0061'/%3E%3Cpath d='M8 22 16 8l8 14z' fill='%23D12ACA'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/site.css?v=c7a595cf9d">
+<script src="/assets/js/site.js?v=2c2e81cba1" defer></script>
+</head>
+<body class="s1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/agentictradefinance/"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-globe_location"/></svg><span>Agentic Trade Finance</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-text_bullet_list_square"/></svg></button>
+    <nav id="menu" class="menu" aria-label="Site"><a href="/agentictradefinance/why-act/">Why act</a><a href="/agentictradefinance/design/">Design</a><a href="/agentictradefinance/proof/">Proof</a><a href="/agentictradefinance/trust/">Trust</a><a href="/agentictradefinance/the-ask/">The ask</a><a href="/agentictradefinance/deep-dives/">Deep dives</a><a href="/agentictradefinance/appendix/">Appendix</a><a class="kb" href="/knowbeforeyougo/">Know before you go</a><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination" title="Source code on GitHub"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-code"/></svg><span class="sr">Source code on GitHub</span></a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="bg" style="background-image:url('/knowbeforeyougo/assets/dubai-port-cover.jpeg')" role="img" aria-label="Aerial view of a container port at sunrise with gantry cranes and the Dubai skyline"></div>
+  <div class="wrap">
+    <p class="eyebrow">Agentic Trade Finance · a fictional UAE Islamic bank</p>
+    <h1>Autonomy is a permission, <span class="shine">not a prompt</span></h1>
+    <p class="sub">From cost centre to growth engine: agentic document examination inside the regulator's boundary.</p>
+    <p class="by">Baptiste Ohanes · Senior Cloud Solution Architect, Microsoft</p>
+    <div class="ctas">
+      <a class="btn pri" href="#story"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-play_circle"/></svg> Start the story</a>
+      <a class="btn" href="/agentictradefinance/proof/"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-video_clip"/></svg> Watch the demo</a>
+      <a class="btn ghost" href="/knowbeforeyougo/"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-globe_location"/></svg> Know before you go</a>
+    </div>
+    <p class="fine">Fictional bank, fictional examiner, synthetic data. Scenario figures, design targets and prototype measurements are labelled wherever they appear. Background image: AI-generated illustration.</p>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Before we begin · a fictional interview</p>
+      <h2>Mariam, in her own words</h2>
+      <p class="lede">Mariam reads documentary credits at an Islamic bank in Dubai. She is fictional; her constraints are not.</p>
+      <ul class="ticks">
+        <li>A courier pack: ten documents for one letter of credit. A bill of lading from Karachi, an invoice with an Urdu stamp, a certificate of origin, the Murabaha papers.</li>
+        <li>Five banking days, then the bank loses the right to refuse. Three to four days a file; one in five has a discrepancy.</li>
+        <li>Questions that aren't hers: a name spelled two ways goes to Compliance, a sale dated before the bill of lading goes to the Sharia board.</li>
+        <li>"Bring me the evidence beside the page, and let me judge."</li>
+      </ul>
+      <p class="small mt-s">1:15, with sound. Her voice (Azure AI Speech) and the illustrations are AI-generated, and the interview says so on its opening card.</p>
+    </div>
+    <div class="vid rv" style="--i:1">
+      <video controls preload="none" playsinline poster="/assets/video/Mariam-interview-poster.webp" aria-label="Mariam, a fictional examiner, describes her week">
+        <source src="/assets/video/Mariam-interview.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Imagine: June 2027 · Dubai · close of business</p>
+      <h2>Day five of five</h2>
+      <p class="lede">Nothing has to break. Routine examination already takes three to four days, so it already uses most of the five-day window. A peak, an absence and one difficult file are enough to use the rest.</p>
+    </div>
+    <div class="grid g3 stagger">
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-document_multiple"/></svg><div class="v">10 documents</div><p>still in the queue, five banking days after the courier pack landed on Mariam's desk</p><span class="tag est">Imagined</span></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-clock_alarm"/></svg><div class="v">Day 5 of 5</div><p>close of business: tonight, the bank loses the right to refuse those documents</p><span class="tag fact">UCP 600 Art 14(b), 16(f)</span></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-warning"/></svg><div class="v" data-to="20" data-suf="%">20%</div><p>of transactions carry at least one discrepancy, and nobody knows yet whether this file is one of them</p><span class="tag fact">Scenario figure</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">June 2027 · the same evening</p>
+      <h2>What six months of waiting costs</h2>
+      <p class="lede">The stakes on both sides. The fines are public record and involve other banks, never this one; the lost income is arithmetic on the scenario's estimate; only the missed deadline is imagined.</p>
+    </div>
+    <div class="grid g4 stagger">
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-gavel"/></svg><div class="v">AED 200m</div><p>fine imposed by the Central Bank on a bank branch in October 2026</p><span class="tag fact">Public record</span></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-person"/></svg><div class="v">CEO + MLRO</div><p>fined personally in the same enforcement action</p><span class="tag fact">Public record</span></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-money"/></svg><div class="v">≈AED 33m</div><p>of fee income lost for every month of delay at full run rate</p><span class="tag est">Estimate</span></div>
+      <div class="stat"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_trending"/></svg><div class="v">≈AED 200m</div><p>over six months: AED 400m a year, divided by twelve, times six</p><span class="tag est">Estimate</span></div>
+    </div>
+    <div class="callout soft mt rv"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-flag"/></svg><p><b>Why now:</b> Central Bank AML scrutiny of trade finance since 2025, the personal data protection rules rolling out, and same-day examination becoming the regional benchmark.</p></div>
+  </div>
+</section>
+
+<section class="sec dark" style="background:linear-gradient(120deg,#0D0061,#1A0F7A 60%,#3A1C9E)">
+  <div class="wrap narrow" style="text-align:center">
+    <p class="eyebrow rv">Rewind</p>
+    <h2 class="rv" style="font-size:clamp(32px,4.4vw,52px)">What if we could go back six months?</h2>
+    <p class="rv" style="font-size:clamp(26px,3vw,36px);font-weight:800;color:#F4A7F0;margin:18px 0">We can. It is December 2026.</p>
+    <p class="lede rv">No deadline has been missed. The six months are still ahead of the bank, and what it does with them is today's decision.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split top">
+      <div class="rv">
+        <p class="eyebrow">The thesis</p>
+        <p class="quote">In this design, people make every regulated decision. Agents read, cross-check and draft.</p>
+      </div>
+      <div class="rv" style="--i:1">
+        <h3>How to read the numbers</h3>
+        <p>Every figure on this site carries one of these labels, so you always know what kind of claim you are reading.</p>
+        <div class="legend">
+          <span><span class="tag fact">Fact</span> the scenario, the law or the public record</span>
+          <span><span class="tag target">Target</span> a design objective to test, not a result</span>
+          <span><span class="tag measured">Measured</span> the prototype, on synthetic data, one run</span>
+          <span><span class="tag est">Estimate</span> arithmetic on the scenario's figures</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Five parts</p>
+      <h2>From a missed deadline to a signed decision</h2>
+      <p class="lede">Read the story in order, or jump to the question you care about.</p>
+    </div>
+    <div class="grid g3 stagger">
+      <a class="card link chapter s1" href="/agentictradefinance/why-act/"><div class="n">01</div><h3>Why act now</h3><p>The five-day clock, the examiner ceiling and why the work is agent-shaped.</p><span class="go">Read <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link chapter s2" href="/agentictradefinance/design/"><div class="n">02</div><h3>The design</h3><p>Rules first, autonomy as permissions, one workflow, five agents and approvals bound to evidence.</p><span class="go">Read <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link chapter s3" href="/agentictradefinance/proof/"><div class="n">03</div><h3>The proof</h3><p>Mariam's Monday on the live workbench, what "closed" means for AML, the roadmap, and the other recorded journeys.</p><span class="go">Watch <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link chapter s4" href="/agentictradefinance/trust/"><div class="n">04</div><h3>Trust</h3><p>Model risk, evaluation, security, hallucination, resilience, residency, operations and cost.</p><span class="go">Read <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link chapter s5" href="/agentictradefinance/the-ask/"><div class="n">05</div><h3>The ask</h3><p>Phases that end on evidence, the path to production, the scorecard and four decisions.</p><span class="go">Read <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+      <a class="card link chapter sA" href="/agentictradefinance/deep-dives/"><div class="n"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-molecule"/></svg></div><h3>Deep dives</h3><p>Animated walkthroughs of the orchestration, identity, every agent, and signing for audit.</p><span class="go">Explore <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Go further</p>
+      <h2>The briefing, the article and the code</h2>
+    </div>
+    <div class="grid g3 stagger">
+      <a class="card link media" href="/knowbeforeyougo/"><img src="/knowbeforeyougo/assets/containers-crane.jpeg" alt="A gantry crane lifting a container beside a container ship at dusk" loading="lazy"><div class="in"><h3>Know before you go</h3><p>Trade finance, Islamic finance and UAE regulation: the context an architect needs before designing for this business.</p><span class="go">Open the briefing <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></div></a>
+      <a class="card link media" href="https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802"><img src="/assets/img/mariam-monday.webp" alt="Cartoon of Mariam at her desk on a Monday morning with a courier pack of trade documents" loading="lazy"><div class="in"><h3>The article</h3><p>"Autonomy is a permission, not a prompt": the design argument in full, with its tables and references.</p><span class="go">Read on Tech Community <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></div></a>
+      <a class="card link media" href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo"><img src="/assets/img/workbench.webp" alt="Screenshots of the examination workbench: the case list, the field review and the G1 signature" loading="lazy" style="object-position:top left"><div class="in"><h3>The demo</h3><p>The working prototype: workbench, Durable workflow, Foundry agents, API Management gateway, Bicep and scenario tests.</p><span class="go">Open the code <svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_right"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<div class="wrap"><nav class="pager" aria-label="Pages"><a class="next" href="/agentictradefinance/why-act/"><small>Next</small><b>Why act now</b></a></nav></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Legal notice</h2>
+        <p>A fictional bank, a fictional examiner and synthetic data. Every figure attributed to the bank is invented, and design targets, scenario figures and prototype measurements are labelled where they appear.</p>
+        <p>This site reflects the author's own views. It isn't official Microsoft documentation, and it isn't legal, regulatory or Sharia advice. Regulatory points summarise the author's reading of public sources in late 2026; confirm each one with your own Legal, Compliance and Sharia functions. Azure facts, availability and prices change often: check them again before any decision.</p>
+        <p>Microsoft, Azure and other Microsoft product names are trademarks of the Microsoft group of companies.</p>
+      </div>
+      <div>
+        <h2>The story</h2>
+        <ul><li><a href="/agentictradefinance/">Prologue</a></li><li><a href="/agentictradefinance/why-act/">01 · Why act now</a></li><li><a href="/agentictradefinance/design/">02 · The design</a></li><li><a href="/agentictradefinance/proof/">03 · The proof</a></li><li><a href="/agentictradefinance/trust/">04 · Trust</a></li><li><a href="/agentictradefinance/the-ask/">05 · The ask</a></li><li><a href="/agentictradefinance/deep-dives/">Deep dives</a></li><li><a href="/agentictradefinance/appendix/">Appendix</a></li></ul>
+      </div>
+      <div>
+        <h2>Go further</h2>
+        <ul>
+          <li><a href="/knowbeforeyougo/">Know before you go</a></li>
+          <li><a href="https://techcommunity.microsoft.com/blog/azurearchitectureblog/autonomy-is-a-permission-not-a-prompt/4577802">The article on Tech Community</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/tree/main/Demo">The demo code on GitHub</a></li>
+          <li><a href="https://github.com/baptisteohanes/multi-agent-trade-finance-examination/blob/main/Demo/docs/scenarios.md">The demo scenarios</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="credit">Baptiste Ohanes · Senior Cloud Solution Architect, Microsoft. Illustrations and photographs are AI-generated and have no documentary value; the interview voices are synthetic (Azure AI Speech). Icons: Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation, MIT License. Animations respect your system's reduced-motion setting.</p>
+  </div>
+</footer>
+<button class="totop" type="button" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chevron_down"/></svg></button>
+</body>
+</html>

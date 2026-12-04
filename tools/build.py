@@ -14,6 +14,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "pages"
 SITE = "https://baptisteohanes.github.io"
+BASE = "/agentictradefinance"
 REPO = "https://github.com/baptisteohanes/multi-agent-trade-finance-examination"
 LINKS = {
     "repo": REPO,
@@ -46,7 +47,7 @@ CHAPTERS = [p for p in PAGES if p[3]]
 
 
 def href(slug):
-    return "/" if not slug else f"/{slug}/"
+    return f"{BASE}/" if not slug else f"{BASE}/{slug}/"
 
 
 def icon(name, extra=""):
@@ -73,7 +74,7 @@ def header(slug):
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/">{icon("globe_location")}<span>Agentic Trade Finance</span></a>
+    <a class="brand" href="{BASE}/">{icon("globe_location")}<span>Agentic Trade Finance</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span>{icon("text_bullet_list_square")}</button>
     <nav id="menu" class="menu" aria-label="Site">{items}<a class="kb" href="/knowbeforeyougo/"{kb_cur}>Know before you go</a><a href="{REPO}" title="Source code on GitHub">{icon("code")}<span class="sr">Source code on GitHub</span></a></nav>
   </div>
@@ -135,7 +136,7 @@ def footer():
       </div>
       <div>
         <h2>The story</h2>
-        <ul><li><a href="/">Prologue</a></li>{chapters}<li><a href="/deep-dives/">Deep dives</a></li><li><a href="/appendix/">Appendix</a></li></ul>
+        <ul><li><a href="{BASE}/">Prologue</a></li>{chapters}<li><a href="{BASE}/deep-dives/">Deep dives</a></li><li><a href="{BASE}/appendix/">Appendix</a></li></ul>
       </div>
       <div>
         <h2>Go further</h2>
@@ -202,10 +203,27 @@ def page_html(i, page):
 
 def main():
     for i, page in enumerate(PAGES):
-        out = ROOT / (page[0] or "") / "index.html"
+        out = ROOT / BASE.strip("/") / (page[0] or "") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page_html(i, page), encoding="utf-8", newline="\n")
         print("wrote", out.relative_to(ROOT))
+    write_redirects()
+
+
+REDIRECT = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={path}">
+<script>location.replace("{path}" + location.hash)</script></head>
+<body><p>This page has moved to <a href="{path}">{url}</a>.</p></body></html>
+"""
+
+
+def write_redirects():
+    # The site root and the pre-move chapter URLs forward to their new place.
+    for page in PAGES:
+        out = ROOT / (page[0] or "") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(REDIRECT.format(path=href(page[0]), url=SITE + href(page[0])), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
