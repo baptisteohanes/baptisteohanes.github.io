@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The proof · Agentic Trade Finance</title>
-<meta name="description" content="Recorded journeys from the live prototype workbench, measured timings and an honest list of what is not real yet.">
+<meta name="description" content="Recorded journeys from the live prototype workbench, measured timings, AML closure, the roadmap and an honest list of what is not real yet.">
 <meta name="author" content="Baptiste Ohanes">
 <link rel="canonical" href="https://baptisteohanes.github.io/proof/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The proof · Agentic Trade Finance">
-<meta property="og:description" content="Recorded journeys from the live prototype workbench, measured timings and an honest list of what is not real yet.">
+<meta property="og:description" content="Recorded journeys from the live prototype workbench, measured timings, AML closure, the roadmap and an honest list of what is not real yet.">
 <meta property="og:url" content="https://baptisteohanes.github.io/proof/">
 <meta property="og:image" content="https://baptisteohanes.github.io/assets/img/cartoon-five-agents.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D0061">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0061'/%3E%3Cpath d='M8 22 16 8l8 14z' fill='%23D12ACA'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/css/site.css?v=e5cc7eb4be">
+<link rel="stylesheet" href="/assets/css/site.css?v=c507b6ad1d">
 <script src="/assets/js/site.js?v=2c2e81cba1" defer></script>
 </head>
 <body class="s3">
@@ -105,6 +105,69 @@
       <figure class="fig rv" style="--i:1"><img src="/assets/img/prototype-phase-chart.webp" alt="Bar chart of measured agent and system time per phase: HP-1 322 seconds, HP-2 426 seconds, HP-4 325 seconds, split into extraction and field review, examination, memo and screening wait, and release and seal" loading="lazy" width="1600" height="650"><figcaption>Observed runner phases per scenario, in seconds, excluding human sign-off.</figcaption></figure>
     </div>
     <p class="small mt-s">One run per scenario, synthetic documents, GPT-5.1 Global Standard in Sweden Central, 26 November 2026. What this doesn't prove: production throughput, provisioned capacity in UAE North, or examiner queue time. The four-hour target includes approval, so the pilot tracks agent time and queue wait separately.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="aml">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The Chief Compliance Officer's question · "Does this fix the AML findings?"</p>
+      <h2>Two things get "closed", and we count them separately</h2>
+      <p class="lede">Releasing a payment isn't the same as closing the problem. Each suspicious payment needs a recorded decision; each weakness the regulator found needs independent sign-off.</p>
+    </div>
+    <div class="grid g2 stagger">
+      <div class="card">
+        <p class="eyebrow">1 · A suspicious payment</p>
+        <h3>One transaction, closed case by case</h3>
+        <ol class="nums mt-s">
+          <li><b>Stop it.</b> Every name is checked against sanctions lists, and a doubtful payment stops. <span class="tag built">Built</span></li>
+          <li><b>A person looks at it.</b> Compliance reviews the evidence and decides. The AI never does. <span class="tag built">Built</span></li>
+          <li><b>Record the decision, with a reason.</b> <span class="tag build">In build</span>
+            <ul class="ticks mt-s">
+              <li>False alarm: the payment goes ahead</li>
+              <li>Real match: the money stays frozen and the authorities are informed</li>
+              <li>Needs more work: handed to the bank's investigators</li>
+            </ul>
+            <span class="small">Serious alerts need a second Compliance officer.</span>
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="eyebrow">2 · A weakness the regulator found</p>
+        <h3>Closed once it is fixed</h3>
+        <ol class="nums mt-s">
+          <li><b>Fix the cause.</b> One checking system, the same rules, and every decision can be re-run. <span class="tag built">Built</span></li>
+          <li><b>Show it works.</b> Reports show checks running identically after every sanctions list update. <span class="tag build">In build</span></li>
+          <li><b>Independent sign-off.</b> Auditors, and the regulator where needed, agree. Software never closes it. <span class="tag outside">Outside the platform</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout mt rv"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-eye_off"/></svg><p><b>The AI spots and explains; people decide.</b> Only Compliance and audit staff see the reasons. The customer is never told, and the AI never sees them.</p></div>
+    <p class="small mt-s"><span class="tag target">Target</span> Built in the prototype: the hold, Compliance's decision to release, re-checking on every list change, and replay. In build: recording a confirmed match, the second officer and the evidence page. Independent sign-off happens outside the platform. The <a href="/appendix/#aml-closure">appendix</a> has the detail and the three measures.</p>
+  </div>
+</section>
+
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The roadmap</p>
+      <h2>Six capabilities, each switched on by evidence</h2>
+      <p class="lede">From the proof of concept to what gets built next, phase by phase. <a href="/the-ask/">The plan</a> says when each phase ends; each capability is switched on the way an agent earns its autonomy, with evidence.</p>
+    </div>
+    <div class="lanes">
+      <div class="lane rv"><h3>Trust the models</h3><div class="grid g2">
+        <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-target_arrow"/></svg></div><h3>Evaluation platform <span class="tag target">Phases 0–1</span></h3><p>Golden sets per document type and language, the whole agentic chain rather than the bare model, every model version, and examiners adjudicating extra findings so that precision means something.</p></div>
+        <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-arrow_sync"/></svg></div><h3>Model migration <span class="tag target">Phase 2</span></h3><p>GPT-5.1 retires in UAE North on 13 July 2027. Both successors, GPT-6-sol and GPT-5.6-sol, are offered there as Regional Provisioned, so residency holds. Nothing switches until the evaluation platform says so.</p></div>
+      </div></div>
+      <div class="lane rv"><h3>Run it like a bank system</h3><div class="grid g2">
+        <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-data_trending"/></svg></div><h3>Advanced monitoring <span class="tag target">Phase 2</span></h3><p>Traces per case and per agent, drift in confidence and precision, cost per document, and a guardrail breach pages someone as an incident.</p></div>
+      </div></div>
+      <div class="lane rv"><h3>Reach people and systems</h3><div class="grid g3">
+        <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-chat"/></svg></div><h3>Teams integration <span class="tag target">Phase 3</span></h3><p>The workbench as a Teams tab, notices and escalations in the activity feed. The signature stays in the workbench, never in a chat card.</p></div>
+        <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-link"/></svg></div><h3>MCP and APIs <span class="tag target">Phase 3</span></h3><p>Other bank systems and agents read a case's status and evidence through API Management, with the same identity checks. No gate or payment tool is ever exposed.</p></div>
+        <div class="card"><div class="badge"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#i-sparkle"/></svg></div><h3>Embedded assistant <span class="tag target">Then</span></h3><p>One per role, inside the workbench, answering from the case and the rulebook. It explains; it never signs. Its model runs in UAE North like every other.</p></div>
+      </div></div>
+    </div>
   </div>
 </section>
 

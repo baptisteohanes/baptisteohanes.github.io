@@ -1,7 +1,7 @@
 <section class="sec" style="padding-bottom:30px">
   <div class="wrap">
     <nav class="toc rv" aria-label="On this page">
-      <a href="#scope">Scope</a><a href="#poc">The deployed prototype</a><a href="#decisions">Twenty decisions</a><a href="#accountability">Accountability</a><a href="#rai">Responsible AI</a><a href="#secrets">Secrets</a><a href="#cost-model">Cost model</a><a href="#risks">Risks</a><a href="#reuse">Reuse</a><a href="#lessons">Lessons</a><a href="#built">How it was built</a><a href="#sources">Sources</a>
+      <a href="#scope">Scope</a><a href="#poc">The deployed prototype</a><a href="#decisions">Twenty decisions</a><a href="#accountability">Accountability</a><a href="#aml-closure">Closing AML findings</a><a href="#rai">Responsible AI</a><a href="#secrets">Secrets</a><a href="#cost-model">Cost model</a><a href="#risks">Risks</a><a href="#reuse">Reuse</a><a href="#lessons">Lessons</a><a href="#built">How it was built</a><a href="#sources">Sources</a>
     </nav>
   </div>
 </section>
@@ -84,7 +84,9 @@
         <tbody>
           <tr><td>Documentary compliance (G1)</td><td>Examiner; team lead for an edited finding</td><td>Only the Examiner role signs G1; an editor can't approve their own edit</td></tr>
           <tr><td>Murabaha structure (G2) and the HSA ruling</td><td>Sharia board</td><td>No agent holds an approval tool</td></tr>
-          <tr><td>Hold release (G3); suspicious-transaction report</td><td>Compliance officer; MLRO</td><td>The hold-release API accepts only a Compliance token bound to the hold</td></tr>
+          <tr><td>Hold release (G3, built); retain (target)</td><td>Compliance officer, one signer</td><td>The hold-release API accepts only a Compliance token bound to the hold; a released hold never closes an alert or a finding</td></tr>
+          <tr><td>Alert disposition, second signer for high severity (target); suspicious-transaction report</td><td>Compliance officers; the MLRO files the report</td><td>A different second Compliance user co-signs; the report stays in the bank's AML system</td></tr>
+          <tr><td>Control-finding closure (outside the platform)</td><td>Assurance authority; the regulator where applicable</td><td>Independent sign-off in the bank's own systems; deployment or evidence alone never closes it</td></tr>
           <tr><td>Payment above the limit (G4)</td><td>Second approver</td><td>The payment hub refuses any earlier signer</td></tr>
           <tr><td>Stop an agent · re-arm it</td><td>Model owner · Head of trade operations</td><td>Separate roles, each with a fresh sign-in, both journalled</td></tr>
           <tr><td>Agent validation and release thresholds</td><td>Model Risk, Model Oversight Committee</td><td>Registry, pinned versions, golden sets</td></tr>
@@ -97,7 +99,44 @@
   </div>
 </section>
 
-<section class="sec" id="rai">
+<section class="sec" id="aml-closure">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Closing AML findings · for the Chief Compliance Officer</p>
+      <h2>Two outcomes, measured separately</h2>
+      <p class="lede">What "closed" means, and what the platform does and doesn't close. Status on 4 December 2026.</p>
+      <div class="legend mt-s"><span><span class="tag built">Built</span> in the demo</span><span><span class="tag build">In build</span> target</span><span><span class="tag outside">Outside the platform</span></span></div>
+    </div>
+    <h3 class="rv">1 · Control findings <span class="small">bank level, for example the regulator's finding on inconsistent screening</span></h3>
+    <div class="flow mt-s" style="--n:4">
+      <div class="step data"><p class="k">1</p>{{i:flag}}<b>Open finding</b><span>The regulator or an audit cites inconsistent screening. Held in the bank's findings register.</span><span class="tag outside">Outside</span></div>
+      <div class="step code"><p class="k">2</p>{{i:shield_checkmark}}<b>Consistent screening controls</b><span>One matching authority, results stored with list version and settings, replay, re-screening on every list change.</span><span class="tag built">Built</span></div>
+      <div class="step code"><p class="k">3</p>{{i:data_bar_vertical}}<b>Effectiveness evidenced</b><span>An evidence report exists in the back end, not yet on the workbench. Evidence of effectiveness, not closure.</span><span class="tag build">In build</span></div>
+      <div class="step person"><p class="k">4</p>{{i:signature}}<b>Formally accepted = closed</b><span>By the assurance authority, plus the regulator where applicable. Deployment alone is not closure.</span><span class="tag outside">Outside</span></div>
+    </div>
+    <h3 class="rv mt">2 · Screening alerts <span class="small">each transaction: a potential sanctions match, trade-based laundering or dual-use goods</span></h3>
+    <div class="flow mt-s" style="--n:3">
+      <div class="step agentic"><p class="k">1</p>{{i:lock_closed}}<b>Hold and raise an alert</b><span>The agent, at L3. It never releases, never says "false positive" and never recommends a report.</span><span class="tag built">Built</span></div>
+      <div class="step person"><p class="k">2</p>{{i:shield_checkmark}}<b>Compliance decides</b><span>G3 with step-up sign-in. The signed token is checked again by core banking and the payment hub. One signer.</span><span class="tag built">Built for release</span></div>
+      <div class="step person"><p class="k">3</p>{{i:checkmark_circle}}<b>Three outcomes</b><span>Each recorded with a reason code and rationale.</span><span class="tag build">In build</span></div>
+    </div>
+    <div class="grid g3 mt-s stagger">
+      <div class="card"><h3>Cleared</h3><p>The hold is released, then the payment. <span class="tag built">Release built</span></p><p>Reason code, rationale and alert disposition. <span class="tag build">In build</span></p></div>
+      <div class="card"><h3>Confirmed</h3><p>Retain: the money stays frozen, the case ends without release, and nothing releases it later. Freeze and report completion are recorded. <span class="tag build">In build</span></p></div>
+      <div class="card"><h3>Transferred</h3><p>A named investigation accepts it. Only the screening task closes; the hold stays. <span class="tag build">In build</span></p><p>Report decisions stay in the bank's AML system. <span class="tag outside">Outside</span></p></div>
+    </div>
+    <div class="callout soft mt-s rv">{{i:people_team}}<p><b>High-severity alerts:</b> a different, second Compliance officer co-signs. <span class="tag build">In build</span></p></div>
+    <div class="head rv mt" style="margin-bottom:16px"><h3>Measured separately, never combined</h3><p class="small">Each item is counted once. A zero denominator shows "not applicable", never 100%. Deadlines come from bank policy.</p></div>
+    <div class="grid g3 stagger">
+      <div class="stat">{{i:flag}}<p class="eyebrow">Measure 1</p><h3>Control findings</h3><div class="v" style="font-size:24px">Accepted ÷ in-scope</div><p>from the bank's findings register</p></div>
+      <div class="stat">{{i:alert}}<p class="eyebrow">Measure 2</p><h3>Screening alerts</h3><div class="v" style="font-size:24px">Dispositioned ÷ raised</div><p>plus overdue unresolved alerts, including earlier periods</p></div>
+      <div class="stat">{{i:search}}<p class="eyebrow">Measure 3</p><h3>Investigations</h3><div class="v" style="font-size:24px">Open and closed counts</div><p>from the bank's AML system, with no content</p></div>
+    </div>
+    <p class="quote mt rv">A released hold is not a closed finding. Release alone never closes an alert or a regulatory finding.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="rai">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">Responsible AI</p><h2>What's in place, and what's still open</h2><p class="lede">The Responsible AI standard is partly met, and each open item has an owner.</p></div>
     <div class="grid g2 stagger">
@@ -117,7 +156,7 @@
   </div>
 </section>
 
-<section class="sec alt" id="secrets">
+<section class="sec" id="secrets">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">Secrets</p><h2>Where are the secrets?</h2><p class="lede">There are no standing application secrets in the control path.</p></div>
     <div class="grid g3 stagger">
@@ -131,7 +170,7 @@
   </div>
 </section>
 
-<section class="sec" id="cost-model">
+<section class="sec alt" id="cost-model">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">Cost model</p><h2>Assumptions to challenge first</h2><p class="lede">Documents per presentation and the Murabaha share change the people load more than the platform cost.</p></div>
     <div class="tbl-wrap rv">
@@ -152,7 +191,7 @@
   </div>
 </section>
 
-<section class="sec alt" id="risks">
+<section class="sec" id="risks">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">Risks</p><h2>Eight risks, each with a treatment</h2></div>
     <div class="grid g4 stagger">
@@ -168,7 +207,7 @@
   </div>
 </section>
 
-<section class="sec" id="reuse">
+<section class="sec alt" id="reuse">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">Reuse</p><h2>Where the pattern travels, and where it doesn't</h2></div>
     <div class="split top">

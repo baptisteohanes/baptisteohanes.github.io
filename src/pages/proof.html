@@ -68,6 +68,69 @@
   </div>
 </section>
 
+<section class="sec alt" id="aml">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The Chief Compliance Officer's question · "Does this fix the AML findings?"</p>
+      <h2>Two things get "closed", and we count them separately</h2>
+      <p class="lede">Releasing a payment isn't the same as closing the problem. Each suspicious payment needs a recorded decision; each weakness the regulator found needs independent sign-off.</p>
+    </div>
+    <div class="grid g2 stagger">
+      <div class="card">
+        <p class="eyebrow">1 · A suspicious payment</p>
+        <h3>One transaction, closed case by case</h3>
+        <ol class="nums mt-s">
+          <li><b>Stop it.</b> Every name is checked against sanctions lists, and a doubtful payment stops. <span class="tag built">Built</span></li>
+          <li><b>A person looks at it.</b> Compliance reviews the evidence and decides. The AI never does. <span class="tag built">Built</span></li>
+          <li><b>Record the decision, with a reason.</b> <span class="tag build">In build</span>
+            <ul class="ticks mt-s">
+              <li>False alarm: the payment goes ahead</li>
+              <li>Real match: the money stays frozen and the authorities are informed</li>
+              <li>Needs more work: handed to the bank's investigators</li>
+            </ul>
+            <span class="small">Serious alerts need a second Compliance officer.</span>
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="eyebrow">2 · A weakness the regulator found</p>
+        <h3>Closed once it is fixed</h3>
+        <ol class="nums mt-s">
+          <li><b>Fix the cause.</b> One checking system, the same rules, and every decision can be re-run. <span class="tag built">Built</span></li>
+          <li><b>Show it works.</b> Reports show checks running identically after every sanctions list update. <span class="tag build">In build</span></li>
+          <li><b>Independent sign-off.</b> Auditors, and the regulator where needed, agree. Software never closes it. <span class="tag outside">Outside the platform</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout mt rv">{{i:eye_off}}<p><b>The AI spots and explains; people decide.</b> Only Compliance and audit staff see the reasons. The customer is never told, and the AI never sees them.</p></div>
+    <p class="small mt-s"><span class="tag target">Target</span> Built in the prototype: the hold, Compliance's decision to release, re-checking on every list change, and replay. In build: recording a confirmed match, the second officer and the evidence page. Independent sign-off happens outside the platform. The <a href="/appendix/#aml-closure">appendix</a> has the detail and the three measures.</p>
+  </div>
+</section>
+
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">The roadmap</p>
+      <h2>Six capabilities, each switched on by evidence</h2>
+      <p class="lede">From the proof of concept to what gets built next, phase by phase. <a href="/the-ask/">The plan</a> says when each phase ends; each capability is switched on the way an agent earns its autonomy, with evidence.</p>
+    </div>
+    <div class="lanes">
+      <div class="lane rv"><h3>Trust the models</h3><div class="grid g2">
+        <div class="card"><div class="badge">{{i:target_arrow}}</div><h3>Evaluation platform <span class="tag target">Phases 0–1</span></h3><p>Golden sets per document type and language, the whole agentic chain rather than the bare model, every model version, and examiners adjudicating extra findings so that precision means something.</p></div>
+        <div class="card"><div class="badge">{{i:arrow_sync}}</div><h3>Model migration <span class="tag target">Phase 2</span></h3><p>GPT-5.1 retires in UAE North on 13 July 2027. Both successors, GPT-6-sol and GPT-5.6-sol, are offered there as Regional Provisioned, so residency holds. Nothing switches until the evaluation platform says so.</p></div>
+      </div></div>
+      <div class="lane rv"><h3>Run it like a bank system</h3><div class="grid g2">
+        <div class="card"><div class="badge">{{i:data_trending}}</div><h3>Advanced monitoring <span class="tag target">Phase 2</span></h3><p>Traces per case and per agent, drift in confidence and precision, cost per document, and a guardrail breach pages someone as an incident.</p></div>
+      </div></div>
+      <div class="lane rv"><h3>Reach people and systems</h3><div class="grid g3">
+        <div class="card"><div class="badge">{{i:chat}}</div><h3>Teams integration <span class="tag target">Phase 3</span></h3><p>The workbench as a Teams tab, notices and escalations in the activity feed. The signature stays in the workbench, never in a chat card.</p></div>
+        <div class="card"><div class="badge">{{i:link}}</div><h3>MCP and APIs <span class="tag target">Phase 3</span></h3><p>Other bank systems and agents read a case's status and evidence through API Management, with the same identity checks. No gate or payment tool is ever exposed.</p></div>
+        <div class="card"><div class="badge">{{i:sparkle}}</div><h3>Embedded assistant <span class="tag target">Then</span></h3><p>One per role, inside the workbench, answering from the case and the rulebook. It explains; it never signs. Its model runs in UAE North like every other.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec alt">
   <div class="wrap">
     <div class="head rv">

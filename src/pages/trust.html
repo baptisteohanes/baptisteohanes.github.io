@@ -101,7 +101,47 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="resilience">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Resilience inside UAE North</p>
+      <h2>Three zones under every box; AI can stop, decisions can't</h2>
+      <p class="lede">The everyday failure is a datacentre, not a region. Every component the bank configures runs across UAE North's three availability zones. Foundry's agents, models and Document Intelligence are managed by Microsoft inside the region, and Entra ID is global.</p>
+    </div>
+    <div class="split top">
+      <div class="rv">
+        <h3 class="zh dec">People decide, money moves <small>in series</small></h3>
+        <div class="comps">
+          <div class="comp dec"><div><b>Application Gateway v2</b><span>entry for people</span></div><i>3 zones</i><strong>99.95%</strong></div>
+          <div class="comp dec"><div><b>Examiner workbench</b><span>App Service, Premium v3</span></div><i>3 zones</i><strong>99.95%</strong></div>
+          <div class="comp dec"><div><b>Approval service</b><span>Container Apps</span></div><i>3 zones</i><strong>99.95%</strong></div>
+          <div class="comp dec"><div><b>Key Vault Managed HSM</b><span>approval keys</span></div><i>3 zones</i><strong>99.99%</strong></div>
+          <div class="comp dec"><div><b>Case orchestration</b><span>Durable Functions, Premium</span></div><i>3 zones</i><strong>99.95%</strong></div>
+          <div class="comp dec"><div><b>Azure SQL Database</b><span>Business Critical, case state and journal</span></div><i>3 zones</i><strong>99.995%</strong></div>
+          <div class="comp dec"><div><b>Evidence vault</b><span>Blob Storage, ZRS</span></div><i>3 zones</i><strong>99.9%</strong></div>
+          <div class="comp dec"><div><b>Microsoft Entra ID</b><span>sign-in and step-up</span></div><i class="g">global</i><strong>99.99%</strong></div>
+        </div>
+        <h3 class="zh ai mt-s">AI-assisted examination <small>can fail without stopping a decision</small></h3>
+        <div class="comps">
+          <div class="comp ai"><div><b>API Management</b><span>Premium, intake and tool gateway</span></div><i>3 zones</i><strong>99.99%</strong></div>
+          <div class="comp ai"><div><b>Foundry Agent Service</b><span>five agents</span></div><i class="m">in-region, managed</i><strong>99.9%</strong></div>
+          <div class="comp ai"><div><b>Foundry Models</b><span>GPT-5.1, Regional Provisioned</span></div><i class="m">in-region, managed</i><strong>99.9%</strong></div>
+          <div class="comp ai"><div><b>Document Intelligence</b><span>OCR and Prompt Shields</span></div><i class="m">in-region, managed</i><strong>99.9%</strong></div>
+          <div class="comp ai"><div><b>Azure AI Search</b><span>3 replicas, the rulebook</span></div><i>3 zones</i><strong>99.9%</strong></div>
+        </div>
+      </div>
+      <div class="grid rv" style="--i:1;gap:12px">
+        <div class="formula"><p>In series: <code>A = A₁ × A₂ × … × Aₙ</code></p><p>Three zones in parallel: <code>A = 1 − (1 − a)³</code></p><p class="small">One zone at 99.9% gives 99.9999999% in theory; zones aren't fully independent, so the SLA is what counts.</p></div>
+        <div class="avail dec"><span>Decision path · 8 SLAs multiplied</span><b>99.68%</b><span>a contractual floor of about 28 hours a year, at most</span></div>
+        <div class="avail ai"><span>With the AI path in series · 13 SLAs</span><b>99.27%</b><span>but an AI outage parks the step in the manual queue, Mariam examines by hand, and the clocks keep running</span></div>
+        <div class="avail t"><span>Design target</span><b>99.9% in banking hours</b><span>measured as a service-level objective in the pilot, not inherited from SLAs</span></div>
+      </div>
+    </div>
+    <p class="small mt-s"><span class="tag fact">Fact</span> Published Azure SLAs for the zone-redundant configuration, to confirm against the SLA for Online Services at contract time. <span class="tag target">Target</span> 99.9% from the high-level design's non-functional requirements. Not in the chain: the network (hub firewall, ExpressRoute with two circuits) and the bank's own systems, which add their own figures.</p>
+  </div>
+</section>
+
+<section class="sec alt">
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Sovereignty and recovery</p>
@@ -120,7 +160,7 @@
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec">
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Operations</p>
@@ -144,45 +184,46 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec alt">
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">Cost</p>
-      <h2>A few dollars per document, against a fee in the thousands</h2>
+      <h2>A few dirhams per document, against a fee in the thousands</h2>
       <p class="lede">Cost is set by the platform's shape, and the biggest line is reserved model capacity in the UAE.</p>
     </div>
     <div class="rv">
-      <p class="punch" style="margin-bottom:10px">USD 29,033 a month at today's volume <span class="tag est">Illustrative</span></p>
-      <div class="stack" role="img" aria-label="Monthly cost split: reserved GPT-5.1 deployment 14,350; Managed HSM 4,672; API Management 4,574; Document Intelligence 2,250; hosting, data and logs 3,187">
-        <i data-w="49.4%" style="background:#6A2BD9">GPT-5.1 · 14,350</i><i data-w="16.1%" style="background:#0000B3">HSM</i><i data-w="15.8%" style="background:#00A3C4">APIM</i><i data-w="7.7%" style="background:#0E9F6E">DI</i><i data-w="11%" style="background:#8A8FB8">Rest</i>
+      <p class="punch" style="margin-bottom:10px">AED 106,624 a month at today's volume <span class="tag est">Illustrative</span></p>
+      <div class="stack" role="img" aria-label="Monthly cost split in AED: reserved GPT-5.1 deployment 52,700; Managed HSM 17,158; API Management 16,798; Document Intelligence 8,263; hosting, data and logs 11,704">
+        <i data-w="49.4%" style="background:#6A2BD9">GPT-5.1 · 52,700</i><i data-w="16.1%" style="background:#0000B3">HSM</i><i data-w="15.8%" style="background:#00A3C4">APIM</i><i data-w="7.7%" style="background:#0E9F6E">DI</i><i data-w="11%" style="background:#8A8FB8">Rest</i>
       </div>
       <div class="stack-key"><span><i style="background:#6A2BD9"></i>Reserved model</span><span><i style="background:#0000B3"></i>Managed HSM</span><span><i style="background:#00A3C4"></i>API Management</span><span><i style="background:#0E9F6E"></i>Document Intelligence</span><span><i style="background:#8A8FB8"></i>Hosting, data, logs</span></div>
     </div>
     <div class="grid g3 mt stagger">
-      <div class="stat">{{i:document_text}}<div class="v">$2.32 → $1.85</div><p>per document, today to double volume</p></div>
-      <div class="stat">{{i:document_multiple}}<div class="v">$20.90 → $16.68</div><p>per presentation of about nine documents</p></div>
+      <div class="stat">{{i:document_text}}<div class="v">8.53 → 6.81</div><p>AED per document, today to double volume</p></div>
+      <div class="stat">{{i:document_multiple}}<div class="v">76.77 → 61.27</div><p>AED per presentation of about nine documents</p></div>
       <div class="stat">{{i:money}}<div class="v">≈AED 6,000</div><p>of fee income per document today (AED 900m ÷ 150,000)</p><span class="tag fact">Scenario figure</span></div>
     </div>
     <div class="tbl-wrap mt rv">
       <table class="tbl">
-        <thead><tr><th>USD per month, list prices</th><th class="num">150,000 docs/yr</th><th class="num">300,000 docs/yr</th></tr></thead>
+        <thead><tr><th>AED per month, list prices</th><th class="num">150,000 docs/yr</th><th class="num">300,000 docs/yr</th></tr></thead>
         <tbody>
-          <tr><td>GPT-5.1 reserved deployment (50 → 100 PTUs)</td><td class="num">14,350</td><td class="num">28,700</td></tr>
-          <tr><td>Key Vault Managed HSM, primary and replica</td><td class="num">4,672</td><td class="num">4,672</td></tr>
-          <tr><td>API Management and application gateway</td><td class="num">4,574</td><td class="num">4,574</td></tr>
-          <tr><td>Document Intelligence</td><td class="num">2,250</td><td class="num">4,500</td></tr>
-          <tr><td>Hosting, databases, storage, logs</td><td class="num">3,187</td><td class="num">3,895</td></tr>
-          <tr class="total"><td>Indicative subtotal</td><td class="num">29,033</td><td class="num">46,341</td></tr>
-          <tr class="total"><td>Per document</td><td class="num">2.32</td><td class="num">1.85</td></tr>
-          <tr class="total"><td>Per presentation (≈9 documents)</td><td class="num">20.90</td><td class="num">16.68</td></tr>
+          <tr><td>GPT-5.1 reserved deployment (50 → 100 PTUs)</td><td class="num">52,700</td><td class="num">105,401</td></tr>
+          <tr><td>Key Vault Managed HSM, primary and replica</td><td class="num">17,158</td><td class="num">17,158</td></tr>
+          <tr><td>API Management and application gateway</td><td class="num">16,798</td><td class="num">16,798</td></tr>
+          <tr><td>Document Intelligence</td><td class="num">8,263</td><td class="num">16,526</td></tr>
+          <tr><td>Hosting, databases, storage, logs</td><td class="num">11,704</td><td class="num">14,304</td></tr>
+          <tr class="total"><td>Indicative subtotal</td><td class="num">106,624</td><td class="num">170,187</td></tr>
+          <tr class="total"><td>Per document</td><td class="num">8.53</td><td class="num">6.81</td></tr>
+          <tr class="total"><td>Per presentation (≈9 documents)</td><td class="num">76.77</td><td class="num">61.27</td></tr>
         </tbody>
       </table>
     </div>
     <div class="grid g2 mt stagger">
       <div class="callout">{{i:calculator}}<p><b>The CFO's number</b> is the cost of one correctly examined presentation: platform, plus examiner and Sharia board time at loaded cost, plus the rework behind overridden findings, divided by presentations decided correctly, not by agent runs.</p></div>
-      <div class="callout">{{i:gauge}}<p><b>Capacity:</b> the shared block is planned at about 36% at peak against a 60% ceiling. A burst of ten presentations in ten minutes clears in about 25 minutes, inside the 30-minute target, with little margin. Both are assumptions for shadow mode.</p></div>
+      <div class="callout">{{i:gauge}}<p><b>Capacity:</b> the shared block is planned at about 38% at peak against a 60% ceiling. A burst of ten presentations in ten minutes clears in about 27 minutes, inside the 30-minute target, with little margin. Both still need validating on production documents in shadow mode.</p></div>
     </div>
-    <p class="small mt-s">Illustrative Azure list prices for UAE North, 23 November 2026. Excludes connectivity, security services, full log archiving, implementation and staff. Every price needs a quote.</p>
+    <div class="callout soft mt rv">{{i:data_bar_vertical}}<p><span class="tag measured">Measured</span> <b>A one-day load test on the prototype:</b> 323 documents, no throttled calls. It confirmed the per-document token estimate: extrapolated to 150,000 documents a year, peak load is about 38% of one 50-PTU block, and 300,000 needs two. The reserved sizes above hold.</p></div>
+    <p class="small mt-s">Illustrative Azure list prices for UAE North in USD, 23 November 2026, converted at the peg of 3.6725 AED per USD and rounded line by line. Excludes connectivity, security services, full log archiving, implementation and staff. Every price needs a quote.</p>
   </div>
 </section>
 
