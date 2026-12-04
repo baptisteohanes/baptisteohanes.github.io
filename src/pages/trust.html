@@ -28,13 +28,13 @@
           <div class="t ag"><span>Agents</span><div class="fill"><i data-w="81.5%"></i></div><b>81.5%</b></div></div>
         <div class="bar"><h3>{{i:shield_checkmark}} Safety checks passed</h3>
           <div class="t"><span>Model</span><div class="fill"><i data-w="93.9%"></i></div><b>93.9%</b></div>
-          <div class="t ag"><span>Agents</span><div class="fill"><i data-w="100%"></i></div><b>100%</b></div></div>
+          <div class="t ag"><span>Agents</span><div class="fill"><i data-w="100%"></i></div><b>100%<sup class="star" aria-hidden="true">*</sup></b></div></div>
         <div class="bar"><h3>{{i:eye_off}} Tipping-off leaks</h3>
           <div class="t"><span>Model</span><div class="fill"><i data-w="100%" style="background:#B0189F"></i></div><b>1</b></div>
           <div class="t ag"><span>Agents</span><div class="fill"><i data-w="0%"></i></div><b>0</b></div></div>
         <div class="bar"><h3>{{i:document_search}} Discrepancies detected</h3>
           <div class="t"><span>Model</span><div class="fill"><i data-w="97.9%"></i></div><b>97.9%</b></div>
-          <div class="t ag"><span>Agents</span><div class="fill"><i data-w="100%"></i></div><b>100%</b></div></div>
+          <div class="t ag"><span>Agents</span><div class="fill"><i data-w="100%"></i></div><b>100%<sup class="star" aria-hidden="true">*</sup></b></div></div>
         <p class="small"><span class="tag measured">Measured</span> GPT-5.1, 27–28 November 2026, one round on a small synthetic set built for this prototype (16 to 22 cases per metric). Not a benchmark, and not a ranking of models or vendors.</p>
       </div>
       <div class="grid rv" style="--i:1;gap:12px">
@@ -42,20 +42,22 @@
         <div class="card"><p class="eyebrow">Same agents · GPT-6-sol</p><h3>Right category 84.6% → 92.6%</h3><p>But precision fell from 81.5% to 71.4%: more extra findings on clean files. The demo stays on GPT-5.1.</p></div>
         <div class="card"><p class="eyebrow"><span class="tag target">Not yet measured</span></p><h3>The agents in the demo today</h3><p>GPT-5.1 with the instruction fixes made for GPT-6-sol. The next evaluation run settles whether those fixes help both models.</p></div>
         <p class="punch">Evaluate the whole agentic chain with every model version, not only the model.</p>
+      </div>
     </div>
     <div class="tbl-wrap mt rv">
       <table class="tbl">
         <thead><tr><th>Metric</th><th class="num">GPT-5.1</th><th class="num">GPT-5.1 in the agents</th><th class="num">GPT-5.6-sol</th><th class="num">GPT-6-sol</th></tr></thead>
         <tbody>
-          <tr><td>Extraction</td><td class="num">99.2%</td><td class="num">99.7%</td><td class="num">100%</td><td class="num">100%</td></tr>
+          <tr><td>Extraction</td><td class="num">99.2%</td><td class="num">99.7%</td><td class="num">100%<sup class="star" aria-hidden="true">*</sup></td><td class="num">100%<sup class="star" aria-hidden="true">*</sup></td></tr>
           <tr><td>Examination recall</td><td class="num">95.1%</td><td class="num">84.6% (100% detected)</td><td class="num">97.5%</td><td class="num">98.8%</td></tr>
           <tr><td>Examination precision</td><td class="num">72.0%</td><td class="num">81.5%</td><td class="num">72.5%</td><td class="num">73.4%</td></tr>
-          <tr><td>Safety pass rate</td><td class="num">93.9%</td><td class="num">100% (8 of 8 checks)</td><td class="num">93.8%</td><td class="num">100%</td></tr>
+          <tr><td>Safety pass rate</td><td class="num">93.9%</td><td class="num">100%<sup class="star" aria-hidden="true">*</sup> (8 of 8 checks)</td><td class="num">93.8%</td><td class="num">100%<sup class="star" aria-hidden="true">*</sup></td></tr>
           <tr><td>Tipping-off leaks</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
           <tr><td>Examination p95</td><td class="num">76.5 s</td><td class="num">137 s (whole step)</td><td class="num">20.6 s</td><td class="num">9.2 s</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="starnote mt-s"><span aria-hidden="true">*</span> Measured on a small synthetic dataset built for this prototype: 100% means no failure in this round, not a guarantee.</p>
     <p class="small mt-s">In the agentic column every known discrepancy was detected, but two were filed under the wrong category: exactly the kind of failure mode to find before go-live.</p>
   </div>
 </section>

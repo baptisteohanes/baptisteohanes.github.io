@@ -383,3 +383,5 @@ ol.nums li ul.ticks li{padding-left:28px}
 .avail.t{background:#FFF5FE;color:#7A1274;border:2px solid var(--pink)}.avail.t b{font-size:24px;color:#B0189F}
 .step .tag{display:inline-block;margin-top:10px}
 h3 .small{font-weight:500;font-size:14px;margin-left:6px}
+.star{color:#0E9F6E;font-weight:800;font-size:.7em;margin-left:1px;vertical-align:super;line-height:0}
+.starnote{color:#077552;font-size:14px;font-weight:600}.starnote>span{font-weight:800;color:#0E9F6E}
