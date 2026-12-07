@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D0061">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0061'/%3E%3Cpath d='M8 22 16 8l8 14z' fill='%23D12ACA'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/css/site.css?v=c7a595cf9d">
+<link rel="stylesheet" href="/assets/css/site.css?v=9d0f27e09c">
 <script src="/assets/js/site.js?v=2c2e81cba1" defer></script>
 </head>
 <body class="s4">
@@ -175,13 +175,13 @@
         </div>
       </div>
       <div class="grid rv" style="--i:1;gap:12px">
-        <div class="formula"><p>In series: <code>A = A₁ × A₂ × … × Aₙ</code></p><p>Three zones in parallel: <code>A = 1 − (1 − a)³</code></p><p class="small">One zone at 99.9% gives 99.9999999% in theory; zones aren't fully independent, so the SLA is what counts.</p></div>
-        <div class="avail dec"><span>Decision path · 8 SLAs multiplied</span><b>99.68%</b><span>a contractual floor of about 28 hours a year, at most</span></div>
-        <div class="avail ai"><span>With the AI path in series · 13 SLAs</span><b>99.27%</b><span>but an AI outage parks the step in the manual queue, Mariam examines by hand, and the clocks keep running</span></div>
+        <div class="formula"><p>In series: <code>A = A₁ × A₂ × … × Aₙ</code></p><p>Three zones in parallel: <code>A = 1 − (1 − a)³</code></p><p class="small">One zone at 99.9% gives 99.9999999% in theory; zones aren't fully independent, so the SLA is what counts.</p><p>Two full regions in parallel: <code>A = 1 − (1 − a)²</code></p><p class="small">The same chain in each region; keys, SQL and blobs replicated.</p></div>
+        <div class="avail dec"><span>Decision path SLA · 5 SLAs × 2 regions</span><b class="duo"><em>99.79%<small>mono-region HA</small></em><i>/</i><em>99.9995%<small>with multi-region DRP</small></em></b><span>about 19 hours a year / about 2.4 minutes a year, in theory</span></div>
+        <div class="avail ai"><span>Deterministic orchestration engine · 4 SLAs × 2 regions</span><b class="duo"><em>99.84%<small>mono-region HA</small></em><i>/</i><em>99.9997%<small>with multi-region DRP</small></em></b><span>about 14 hours a year / about 1.4 minutes a year, in theory</span></div>
         <div class="avail t"><span>Design target</span><b>99.9% in banking hours</b><span>measured as a service-level objective in the pilot, not inherited from SLAs</span></div>
       </div>
     </div>
-    <p class="small mt-s"><span class="tag fact">Fact</span> Published Azure SLAs for the zone-redundant configuration, to confirm against the SLA for Online Services at contract time. <span class="tag target">Target</span> 99.9% from the high-level design's non-functional requirements. Not in the chain: the network (hub firewall, ExpressRoute with two circuits) and the bank's own systems, which add their own figures.</p>
+    <p class="small mt-s"><span class="tag fact">Fact</span> Published Azure SLAs for the zone-redundant configuration, to confirm against the SLA for Online Services at contract time. <span class="tag target">Target</span> 99.9%. Not in the chain: the network (hub firewall, ExpressRoute with two circuits) and the bank's own systems, which add their own figures.</p>
   </div>
 </section>
 

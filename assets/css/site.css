@@ -381,6 +381,10 @@ ol.nums li ul.ticks li{padding-left:28px}
 .avail.dec{background:linear-gradient(135deg,#0000B3,#0060D6)}
 .avail.ai{background:linear-gradient(135deg,#4A1FB0,#8B6BD9)}
 .avail.t{background:#FFF5FE;color:#7A1274;border:2px solid var(--pink)}.avail.t b{font-size:24px;color:#B0189F}
+.avail b.duo{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;font-size:24px}
+.avail b.duo em{font-style:normal;white-space:nowrap}
+.avail b.duo small{font-size:11.5px;font-weight:600;opacity:.85;letter-spacing:.01em;margin-left:5px}
+.avail b.duo i{font-style:normal;font-weight:400;opacity:.6;margin:0 4px}
 .step .tag{display:inline-block;margin-top:10px}
 h3 .small{font-weight:500;font-size:14px;margin-left:6px}
 .star{color:#0E9F6E;font-weight:800;font-size:.7em;margin-left:1px;vertical-align:super;line-height:0}
