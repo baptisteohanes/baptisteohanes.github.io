@@ -76,7 +76,7 @@ def header(slug):
   <div class="wrap">
     <a class="brand" href="{BASE}/">{icon("globe_location")}<span>Agentic Trade Finance</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span>{icon("text_bullet_list_square")}</button>
-    <nav id="menu" class="menu" aria-label="Site">{items}<a class="kb" href="/knowbeforeyougo/"{kb_cur}>Know before you go</a><a href="{REPO}" title="Source code on GitHub">{icon("code")}<span class="sr">Source code on GitHub</span></a></nav>
+    <nav id="menu" class="menu" aria-label="Site">{items}<a class="kb" href="/knowbeforeyougo/"{kb_cur}>Know before you go</a><a href="{LINKS['article']}" title="The article on Tech Community">{icon("book_open")}<span class="sr">The article on Tech Community</span></a><a href="{REPO}" title="Source code on GitHub">{icon("code")}<span class="sr">Source code on GitHub</span></a></nav>
   </div>
 </header>"""
 
