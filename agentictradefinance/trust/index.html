@@ -175,9 +175,9 @@
         </div>
       </div>
       <div class="grid rv" style="--i:1;gap:12px">
-        <div class="formula"><p>In series: <code>A = A₁ × A₂ × … × Aₙ</code></p><p>Three zones in parallel: <code>A = 1 − (1 − a)³</code></p><p class="small">One zone at 99.9% gives 99.9999999% in theory; zones aren't fully independent, so the SLA is what counts.</p><p>Two full regions in parallel: <code>A = 1 − (1 − a)²</code></p><p class="small">The same chain in each region; keys, SQL and blobs replicated.</p></div>
-        <div class="avail dec"><span>Decision path SLA · 5 SLAs × 2 regions</span><b class="duo"><em>99.79%<small>mono-region HA</small></em><em><i>/</i>99.9995%<small>with multi-region DRP</small></em></b><span>about 19 hours a year / about 2.4 minutes a year, in theory</span></div>
-        <div class="avail ai"><span>Deterministic orchestration engine · 4 SLAs × 2 regions</span><b class="duo"><em>99.84%<small>mono-region HA</small></em><em><i>/</i>99.9997%<small>with multi-region DRP</small></em></b><span>about 14 hours a year / about 1.4 minutes a year, in theory</span></div>
+        <div class="formula"><p>In series: <code>A = A₁ × A₂ × … × Aₙ</code></p><p>Three zones in parallel: <code>A = 1 − (1 − a)³</code></p><p class="small">One zone at 99.9% gives 99.9999999% in theory; zones aren't fully independent, so the SLA is what counts.</p><p>Two full regions in parallel: <code>A = 1 − (1 − a)²</code></p>        <p class="small">The same chain in each region; keys, SQL and blobs replicated.</p><p>Retries within a window W: <code>A = 1 − (1 − a)·e<sup>−W/L</sup></code></p><p class="small">L is the average outage length, assumed to be 1 hour.</p></div>
+                <div class="avail dec"><span>Workbench SLA · 5 SLAs × 2 regions</span><b class="duo"><em>99.79%<small>mono-region HA</small></em><em><i>/</i>99.9995%<small>with multi-region DRP</small></em></b><span>about 19 hours a year / about 2.4 minutes a year, in theory</span></div>
+                <div class="avail ai"><span>Agentic orchestration SLA · 5 SLAs, one region</span><b class="duo"><em>99.79%<small>single step</small></em><em><i>/</i>99.996%<small>with retries within 4 h</small></em></b><span>about 19 hours a year / about 21 minutes a year, in theory</span></div>
         <div class="avail t"><span>Design target</span><b>99.9% in banking hours</b><span>measured as a service-level objective in the pilot, not inherited from SLAs</span></div>
       </div>
     </div>
